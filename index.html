@@ -81,7 +81,8 @@ nav.bot button.on{color:var(--ac);font-weight:600}
 ol.steps{margin:8px 0 0;padding-left:20px;line-height:1.6;color:#D1D5DB;font-size:14px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#2A2F3A;color:var(--tx);padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;max-width:90vw}
 .tabs{display:none}
-@media (min-width:900px){
+@media (min-width:600px){ .chips{flex-wrap:wrap;overflow:visible} }
+@media (min-width:760px){
   .app{max-width:1280px;padding:0 24px}
   header.top{padding:24px 8px 10px;gap:24px}
   header.top .brand,header.top h1{flex:1}
@@ -117,11 +118,11 @@ ol.steps{margin:8px 0 0;padding-left:20px;line-height:1.6;color:#D1D5DB;font-siz
 /* ---------- Canais ---------- */
 const CHANNELS = [
   { id:'br', num:'01', name:'Notícias Brasil', short:'Brasil', group:'Notícias', live:true, tint:'#24332A',
-    sources:[{n:'CNN Brasil',h:'@CNNbrasil'},{n:'SBT News',h:'@SBTNews'}] },
+    sources:[{n:'CNN Brasil',h:'@CNNbrasil'},{n:'SBT News',h:'@SBTNews'},{n:'Record News',h:'@RecordNews'},{n:'BandNews TV',h:'@bandnewstv'}] },
   { id:'eua', num:'02', name:'Notícias EUA', short:'EUA', group:'Notícias', live:true, tint:'#232E3D',
     sources:[{n:'ABC News',h:'@ABCNews'},{n:'NBC News',h:'@NBCNews'},{n:'CBS News',h:'@CBSNews'}] },
   { id:'uk', num:'04', name:'Notícias Londres', short:'Londres', group:'Notícias', live:true, tint:'#3A2326',
-    sources:[{n:'Sky News',h:'@SkyNews'},{n:'BBC News',h:'@BBCNews'}] },
+    sources:[{n:'Sky News',h:'@SkyNews'},{n:'BBC News',h:'@BBCNews'},{n:'Times Radio',h:'@TimesRadio'}] },
   { id:'natureza', num:'03', name:'Natureza', group:'Ciência e espaço', tint:'#203324',
     sources:[{n:'BBC Earth',h:'@bbcearth'},{n:'National Geographic',h:'@NatGeo'},{n:'Deep Look',h:'@KQEDDeepLook'}] },
   { id:'astronomia', num:'07', name:'Astronomia', group:'Ciência e espaço', tint:'#1E2440',
@@ -144,7 +145,7 @@ const CHANNELS = [
 const GROUPS = ['Todos','Ao vivo', ...Array.from(new Set(CHANNELS.map(c => c.group)))];
 const EPOCH = Date.UTC(2026, 0, 1, 3, 0, 0); // 01/01/2026 00:00 em Brasília
 const MIN_DUR = 180, MAX_DUR = 4 * 3600;
-const VIDEO_TTL = 12 * 3600e3, LIVE_TTL = 30 * 60e3;
+const VIDEO_TTL = 12 * 3600e3, LIVE_TTL = 60 * 60e3;
 
 /* ---------- Estado ---------- */
 const S = {
@@ -179,7 +180,7 @@ function cacheGet(k, ttl){ try { const o = JSON.parse(lsGet(k)); if (o && (!ttl 
 function cacheSet(k, v){ lsSet(k, JSON.stringify({t: Date.now(), v})); }
 
 async function resolveSource(src){
-  const ck = 'atlas.ch.' + src.h;
+  const ck = 'atlas.ch2.' + src.h;
   const c = cacheGet(ck, 0); if (c) return c;
   let item = null;
   const j = await yt('channels', {part:'contentDetails,snippet', forHandle: src.h}); item = j.items && j.items[0];
@@ -191,7 +192,8 @@ async function resolveSource(src){
     item = j.items && j.items[0];
   }
   if (!item) return null;
-  const v = { id: item.id, uploads: item.contentDetails.relatedPlaylists.uploads, title: item.snippet.title };
+  const th = item.snippet.thumbnails || {};
+  const v = { id: item.id, uploads: item.contentDetails.relatedPlaylists.uploads, title: item.snippet.title, thumb: ((th.high || th.medium || th.default) || {}).url || '' };
   cacheSet(ck, v); return v;
 }
 async function sourceVideos(src){
@@ -210,13 +212,35 @@ async function sourceVideos(src){
   }).map(v => ({ id: v.id, title: v.snippet.title, src: src.n, dur: isoDur(v.contentDetails.duration) }));
   cacheSet(ck, out); return out;
 }
+async function liveVideoOf(cid){
+  const ck = 'atlas.live.' + cid;
+  const c = cacheGet(ck, LIVE_TTL); if (c !== null && !(c.id && bad.has(c.id))) return c.id ? c : null;
+  const s = await yt('search', {part:'snippet', channelId: cid, eventType:'live', type:'video', maxResults: 5});
+  const ids = (s.items || []).map(i => i.id.videoId).filter(Boolean);
+  let found = null;
+  if (ids.length) {
+    const vj = await yt('videos', {part:'status,snippet', id: ids.join(',')});
+    const v = (vj.items || []).find(x => x.status.embeddable !== false && !bad.has(x.id));
+    if (v) found = { id: v.id, title: v.snippet.title };
+  }
+  cacheSet(ck, found || {}); return found;
+}
+async function findLive(d){
+  const n = d.liveSources.length;
+  for (let k = 0; k < n; k++) {
+    const i = (d.liveIdx + k) % n, src = d.liveSources[i];
+    const v = await liveVideoOf(src.cid);
+    if (v) { d.liveIdx = i; d.live = { ...src, vid: v.id, title: v.title }; return v; }
+  }
+  return null;
+}
 async function loadChannel(ch){
   const d = S.data[ch.id] = S.data[ch.id] || {};
   d.status = 'loading'; d.error = null;
   try {
     if (ch.live) {
       const res = []; let lastErr = null;
-      for (const src of ch.sources) { try { const r = await resolveSource(src); if (r) res.push({ cid: r.id, src: src.n, title: 'Transmissão ao vivo' }); } catch(e) { lastErr = e.message; } }
+      for (const src of ch.sources) { try { const r = await resolveSource(src); if (r) res.push({ cid: r.id, src: src.n, title: 'Transmissão ao vivo', thumb: r.thumb || '' }); } catch(e) { lastErr = e.message; } }
       if (!res.length && lastErr) throw new Error(lastErr);
       d.liveSources = res; d.liveIdx = (d.liveIdx || 0) % Math.max(1, res.length); d.live = res[d.liveIdx] || null;
       d.status = res.length ? 'ok' : 'empty';
@@ -295,7 +319,7 @@ function nowInfo(ch, t){
   if (!d || d.status === 'loading' || !d.status) return { loading: true };
   if (d.status === 'error') return { err: 'Erro ao carregar: ' + d.error };
   if (d.status === 'empty') return { err: ch.live ? 'Nenhuma transmissão no ar agora' : 'Nenhum vídeo disponível' };
-  if (ch.live) return { live: true, title: 'Ao vivo agora', src: d.live.src, pct: 100, left: 'Ao vivo', next: 'Transmissão contínua' + (d.liveSources.length > 1 ? ' · ' + d.liveSources.length + ' fontes' : '') };
+  if (ch.live) return { live: true, logo: d.live.thumb, title: d.live.vid ? d.live.title : 'Ao vivo agora', src: d.live.src, pct: 100, left: 'Ao vivo', next: 'Transmissão contínua' + (d.liveSources.length > 1 ? ' · ' + d.liveSources.length + ' fontes' : '') };
   const s = slotAt(d, t), n = nextSlots(d, s, 1)[0];
   return { v: s.v, title: s.v.title, src: s.v.src, pct: Math.round(s.offset / s.v.dur * 100), left: mins((s.end - t) / 1000), next: n.v.title + ' · ' + hhmm(n.start) };
 }
@@ -307,7 +331,7 @@ function viewAgora(){
     '<div class="sec"><h2>Passando agora</h2><span class="small">' + list.length + (list.length === 1 ? ' canal' : ' canais') + '</span></div>' +
     '<div class="list">' + list.map(ch => {
       const n = nowInfo(ch, t), ci = CHANNELS.indexOf(ch);
-      const bg = n.v ? 'background-image:url(' + thumb(n.v.id) + ')' : 'background-color:' + ch.tint;
+      const bg = n.v ? 'background-image:url(' + thumb(n.v.id) + ')' : n.logo ? 'background:' + ch.tint + ' url(' + n.logo + ') center/auto 70% no-repeat' : 'background-color:' + ch.tint;
       return '<button class="card" data-act="tune" data-v="' + ci + '"' + (n.loading || n.err ? ' disabled' : '') + '>' +
         '<div class="thumb" style="' + bg + '"><span class="num">' + ch.num + '</span>' + (ch.live ? '<span class="livetag">AO VIVO</span>' : '') + '</div>' +
         '<div class="cbody"><div class="row"><span class="cname ell">' + esc(ch.name) + '</span><span class="small">' + esc(n.left || '') + '</span></div>' +
@@ -318,7 +342,7 @@ function viewAgora(){
 }
 function viewGuia(){
   if (!S.key) return noKey();
-  const PX = window.innerWidth >= 900 ? 6 : 4, now = Date.now();
+  const PX = window.innerWidth >= 760 ? 6 : 4, now = Date.now();
   const t0 = Math.floor((now - 15 * 60e3) / (30 * 60e3)) * 30 * 60e3, t1 = t0 + 3 * 3600e3;
   const W = (t1 - t0) / 60e3 * PX, x = t => (t - t0) / 60e3 * PX;
   const list = CHANNELS.filter(c => S.filter === 'Todos' || c.group === S.filter || (S.filter === 'Ao vivo' && c.live));
@@ -326,7 +350,7 @@ function viewGuia(){
   const rows = list.map(ch => {
     const ci = CHANNELS.indexOf(ch), d = S.data[ch.id];
     let blocks = '';
-    if (ch.live && d && d.status === 'ok') blocks = '<button class="gblk now" data-act="tune" data-v="' + ci + '" style="left:2px;width:' + (W - 4) + 'px"><span class="ell" style="font-size:13px;font-weight:600">' + 'Transmissão ao vivo</span><span class="small ell">Ao vivo · ' + esc(d.live.src) + '</span></button>';
+    if (ch.live && d && d.status === 'ok') blocks = '<button class="gblk now" data-act="tune" data-v="' + ci + '" style="left:2px;width:' + (W - 4) + 'px"><span class="ell" style="font-size:13px;font-weight:600">' + esc(d.live.vid ? d.live.title : 'Transmissão ao vivo') + '</span><span class="small ell">Ao vivo · ' + esc(d.live.src) + '</span></button>';
     else if (d && d.status === 'ok' && !ch.live) blocks = slotsBetween(d, t0, t1).map(s => {
       const l = Math.max(0, x(s.start)) + 2, r = Math.min(W, x(s.end)) - 2, isNow = s.start <= now && s.end > now;
       return '<button class="gblk' + (isNow ? ' now' : '') + '" data-act="' + (isNow ? 'tune' : 'demand') + '" data-v="' + ci + '" data-i="' + s.idx + '" style="left:' + l + 'px;width:' + Math.max(8, r - l) + 'px"><span class="ell" style="font-size:13px;font-weight:600">' + esc(s.v.title) + '</span><span class="small ell">' + hhmm(s.start) + ' · ' + esc(s.v.src) + '</span></button>';
@@ -412,23 +436,27 @@ function current(){
   const ch = CHANNELS[p.chIdx], d = S.data[ch.id];
   return { p, ch, d };
 }
-async function tune(chIdx, mode, idx){
+async function tune(chIdx, mode, idx, tries){
   const ch = CHANNELS[chIdx], d = S.data[ch.id];
   if (!d || d.status !== 'ok') { toast('Canal ainda sem programação.'); return; }
   let vid, start = 0;
-  if (ch.live) {
-    S.playing = { chIdx, mode: 'live', vid: null };
-    document.getElementById('pv').hidden = false; document.body.style.overflow = 'hidden';
-    playerShell(); renderPlayerInfo();
-    if (S.player) { try { S.player.destroy(); } catch(e){} S.player = null; }
-    document.querySelector('.vid').innerHTML = '<iframe src="https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(d.live.cid) + '&autoplay=1&playsinline=1&rel=0" title="Transmissão ao vivo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:0"></iframe>';
-    return;
-  }
-  else if (mode === 'demand') { vid = d.videos[idx].id; }
-  else { const s = slotAt(d, Date.now()); vid = s.v.id; start = Math.floor(s.offset); idx = s.idx; mode = 'sched'; }
-  S.playing = { chIdx, mode, vid, idx };
   document.getElementById('pv').hidden = false; document.body.style.overflow = 'hidden';
-  playerShell(); renderPlayerInfo();
+  playerShell();
+  if (ch.live) {
+    S.playing = { chIdx, mode: 'live', vid: null, searching: true, tries: tries || 0 };
+    renderPlayerInfo();
+    let v = null;
+    try { v = await findLive(d); } catch(e) { toast('Erro da API: ' + e.message.slice(0, 100)); }
+    if (!S.playing || S.playing.chIdx !== chIdx) return;
+    if (!v) { toast('Nenhuma transmissão ao vivo disponível agora neste canal.'); closePlayer(); return; }
+    vid = v.id; mode = 'live';
+    S.playing = { chIdx, mode, vid, tries: tries || 0 };
+  } else {
+    if (mode === 'demand') { vid = d.videos[idx].id; }
+    else { const s = slotAt(d, Date.now()); vid = s.v.id; start = Math.floor(s.offset); idx = s.idx; mode = 'sched'; }
+    S.playing = { chIdx, mode, vid, idx };
+  }
+  renderPlayerInfo();
   await loadYT();
   if (!S.player) {
     document.querySelector('.vid').innerHTML = '<div id="yt"></div>';
@@ -448,7 +476,11 @@ function onErr(){
   const c = current(); if (!c) return;
   bad.add(c.p.vid); lsSet('atlas.bad', JSON.stringify([...bad]));
   toast('Vídeo indisponível fora do YouTube. Pulando…');
-  if (c.ch.live) return;
+  if (c.ch.live) {
+    const n = c.d.liveSources.length;
+    if ((c.p.tries || 0) + 1 >= n * 2) { toast('Nenhuma transmissão deste canal toca fora do YouTube agora.'); closePlayer(); return; }
+    c.d.liveIdx = (c.d.liveIdx + 1) % n; tune(c.p.chIdx, 'live', 0, (c.p.tries || 0) + 1); return;
+  }
   c.d.videos = c.d.videos.filter(v => v.id !== c.p.vid); c.d.total = c.d.videos.reduce((s,v) => s + v.dur, 0);
   if (c.p.mode === 'demand') tune(c.p.chIdx, 'demand', c.p.idx % c.d.videos.length); else tune(c.p.chIdx, 'sched');
 }
@@ -462,7 +494,7 @@ function renderPlayerInfo(){
   const { p, ch, d } = c; const now = Date.now();
   document.getElementById('pch').textContent = 'CANAL ' + ch.num + ' · ' + ch.name.toUpperCase();
   let v, label, upnext = [], startTxt = '', endTxt = '';
-  if (ch.live) { v = d.live; label = '<span><span class="livetag" style="position:static">AO VIVO</span></span>'; }
+  if (ch.live) { v = p.searching ? { title: 'Procurando transmissão…', src: d.live.src } : d.live; label = '<span><span class="livetag" style="position:static">AO VIVO</span></span>'; }
   else if (p.mode === 'sched') { const s = slotAt(d, now); v = d.videos[p.idx] || s.v; label = '<span class="cname">Passando agora</span>'; upnext = nextSlots(d, s, 4); if (s.idx === p.idx) { startTxt = hhmm(s.start); endTxt = hhmm(s.end); } }
   else { v = d.videos[p.idx]; label = '<span class="badge">SOB DEMANDA</span>'; }
   const restart = ch.live ? (d.liveSources.length > 1 ? '<button class="ctrl" data-act="nextsrc">' + I.live + 'Trocar fonte</button>' : '<span></span>') : p.mode === 'sched'
@@ -513,6 +545,7 @@ document.addEventListener('click', e => {
   else if (a === 'delKey') { S.key = ''; lsDel('atlas.key'); S.data = {}; render(); toast('Chave apagada deste aparelho.'); }
   else if (a === 'refresh') { Object.keys(localStorage).filter(k => k.startsWith('atlas.v.') || k.startsWith('atlas.live.')).forEach(lsDel); lsDel('atlas.bad'); bad.clear(); S.view = 'agora'; loadAll(); toast('Atualizando programação…'); }
 });
+document.addEventListener('wheel', e => { const c = e.target.closest('.chips'); if (c && c.scrollWidth > c.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { c.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
 document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; render(); } });
 function scrollGuideToNow(){ requestAnimationFrame(() => { const g = document.getElementById('guide'); if (g) g.scrollLeft = 0; }); }
 setInterval(() => { if (document.getElementById('pv').hidden && (S.view === 'agora' || S.view === 'guia')) render(); else if (S.playing && S.playing.mode === 'sched') renderPlayerInfo(); }, 30000);
