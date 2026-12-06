@@ -337,7 +337,7 @@ async function loadAll(){
   CHANNELS.forEach(ch => { S.data[ch.id] = S.data[ch.id] || {status:'loading'}; });
   render();
   const queue = [...CHANNELS]; const workers = [];
-  for (let w = 0; w < 6; w++) workers.push((async () => { while (queue.length) { const ch = queue.shift(); await loadChannel(ch); render(); } })());
+  for (let w = 0; w < 6; w++) workers.push((async () => { while (queue.length) { const ch = queue.shift(); await loadChannel(ch); render(); tryResume(ch); } })());
   await Promise.all(workers);
   const errs = CHANNELS.map(c => S.data[c.id]).filter(d => d.status === 'error');
   if (errs.length) toast('Erro da API: ' + (/denied|referer|blocked/i.test(errs[0].error) ? 'chave recusada. Confira as restrições da chave no Google Cloud.' : errs[0].error.slice(0, 120)));
@@ -513,7 +513,7 @@ function current(){
   const ch = CHANNELS[p.chIdx], d = S.data[ch.id];
   return { p, ch, d };
 }
-async function tune(chIdx, mode, idx, tries){
+async function tune(chIdx, mode, idx, tries, opts){
   const ch = CHANNELS[chIdx], d = S.data[ch.id];
   if (!d || d.status !== 'ok') { toast('Canal ainda sem programação.'); return; }
   let vid, start = 0;
@@ -529,9 +529,10 @@ async function tune(chIdx, mode, idx, tries){
     vid = v.id; mode = 'live';
     S.playing = { chIdx, mode, vid, tries: tries || 0 };
   } else {
-    if (mode === 'demand') { vid = d.videos[idx].id; }
+    if (mode === 'resume') { vid = opts.vid; start = Math.floor(opts.t || 0); }
+    else if (mode === 'demand') { vid = d.videos[idx].id; }
     else { const s = slotAt(d, Date.now()); vid = s.v.id; start = Math.floor(s.offset); idx = s.idx; mode = 'sched'; }
-    S.playing = { chIdx, mode, vid, idx };
+    S.playing = mode === 'resume' ? { chIdx, mode, vid, title: opts.title, src: opts.src, behind: !!opts.behind, t0: opts.t || 0 } : { chIdx, mode, vid, idx };
   }
   renderPlayerInfo();
   await loadYT();
@@ -548,6 +549,7 @@ function onState(e){
   const c = current(); if (!c) return;
   if (c.p.mode === 'demand') { const i = (c.p.idx + 1) % c.d.videos.length; tune(c.p.chIdx, 'demand', i); }
   else tune(c.p.chIdx, 'sched');
+  lsDel('atlas.session');
 }
 function onErr(){
   const c = current(); if (!c) return;
@@ -558,6 +560,7 @@ function onErr(){
     if ((c.p.tries || 0) + 1 >= n * 2) { toast('Nenhuma transmissão deste canal toca fora do YouTube agora.'); closePlayer(); return; }
     c.d.liveIdx = (c.d.liveIdx + 1) % n; tune(c.p.chIdx, 'live', 0, (c.p.tries || 0) + 1); return;
   }
+  if (c.p.mode === 'resume') { tune(c.p.chIdx, 'sched'); return; }
   c.d.videos = c.d.videos.filter(v => v.id !== c.p.vid); c.d.total = c.d.videos.reduce((s,v) => s + v.dur, 0);
   if (c.p.mode === 'demand') tune(c.p.chIdx, 'demand', c.p.idx % c.d.videos.length); else tune(c.p.chIdx, 'sched');
 }
@@ -573,11 +576,22 @@ function renderPlayerInfo(){
   let v, label, upnext = [], startTxt = '', endTxt = '';
   if (ch.live) { v = p.searching ? { title: 'Procurando transmissão…', src: d.live.src } : d.live; label = '<span><span class="livetag" style="position:static">AO VIVO</span></span>'; }
   else if (p.mode === 'sched') { const s = slotAt(d, now); v = d.videos[p.idx] || s.v; label = '<span class="cname">Passando agora</span>'; upnext = nextSlots(d, s, 4); if (s.idx === p.idx) { startTxt = hhmm(s.start); endTxt = hhmm(s.end); } }
-  else { v = d.videos[p.idx]; label = '<span class="badge">SOB DEMANDA</span>'; }
+  else if (p.mode === 'resume') { v = { title: p.title || 'Continuando de onde você parou', src: p.src || '' }; label = '<span><span class="badge">CONTINUANDO</span></span>'; }
+  else { v = d.videos[p.idx]; label = '<span><span class="badge">SOB DEMANDA</span></span>'; }
+  let behindBox = '';
+  if (p.mode === 'resume' && p.behind) {
+    const s = slotAt(d, now);
+    behindBox = '<div style="margin:14px 16px 0;padding:14px;border:1px solid var(--ac);border-radius:14px;background:#211d14;display:flex;flex-direction:column;gap:10px">' +
+      '<span style="font-size:14px;font-weight:600">' + (s && s.v.id === p.vid
+        ? 'Você está ' + mins(Math.max(60, s.offset - p.t0)) + ' atrás da programação ao vivo'
+        : 'Este vídeo já saiu da programação ao vivo do canal') + '</span>' +
+      (s && s.v.id !== p.vid ? '<span class="small">Agora está passando: ' + esc(s.v.title) + ' · ' + esc(s.v.src) + '</span>' : '') +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="golive">Ir para o ao vivo</button><button class="btn" data-act="keep">Continuar de onde parei</button></div></div>';
+  }
   const restart = ch.live ? (d.liveSources.length > 1 ? '<button class="ctrl" data-act="nextsrc">' + I.live + 'Trocar fonte</button>' : '<span></span>') : p.mode === 'sched'
     ? '<button class="ctrl" data-act="restart">' + I.restart + 'Do início</button>'
     : '<button class="ctrl" data-act="golive">' + I.live + 'Ao vivo</button>';
-  document.getElementById('pinfo').innerHTML =
+  document.getElementById('pinfo').innerHTML = behindBox +
     '<div style="padding:16px 16px 0;display:flex;flex-direction:column;gap:6px">' + label +
     '<h1 style="font-size:21px;font-weight:600;line-height:1.25">' + esc(v ? v.title : '') + '</h1><span class="small" style="font-size:14px">' + esc(v ? v.src : '') + '</span>' +
     (ch.live ? '' : '<div class="bar" style="height:4px;margin-top:8px"><i id="pbar" style="width:0%"></i></div><div class="row small"><span id="pcur">' + startTxt + '</span><span id="pend">' + endTxt + '</span></div>') + '</div>' +
@@ -597,7 +611,39 @@ function closePlayer(){
   if (S.player && S.player.stopVideo) S.player.stopVideo();
   if (!S.player) { const box = document.querySelector('.vid'); if (box) box.innerHTML = '<div id="yt"></div>'; }
   document.getElementById('pv').hidden = true; document.body.style.overflow = '';
-  S.playing = null; render();
+  S.playing = null; lsDel('atlas.session'); render();
+}
+
+/* ---------- Sessão: voltar onde parou ---------- */
+function saveSession(){
+  const c = current(); if (!c || document.getElementById('pv').hidden) return;
+  const o = { chId: c.ch.id, mode: c.p.mode, savedAt: Date.now() };
+  if (!c.ch.live) {
+    if (!S.player || !S.player.getCurrentTime) return;
+    const v = (c.d.videos || []).find(x => x.id === c.p.vid);
+    o.vid = c.p.vid; o.t = S.player.getCurrentTime() || 0;
+    o.title = v ? v.title : c.p.title; o.src = v ? v.src : c.p.src;
+  }
+  lsSet('atlas.session', JSON.stringify(o));
+}
+setInterval(saveSession, 5000);
+window.addEventListener('pagehide', saveSession);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveSession(); });
+let resumeChecked = false;
+function tryResume(ch){
+  if (resumeChecked) return;
+  let o = null; try { o = JSON.parse(lsGet('atlas.session')); } catch(e) {}
+  if (!o || !o.chId) { resumeChecked = true; return; }
+  if (o.chId !== ch.id) return;
+  resumeChecked = true;
+  if (Date.now() - o.savedAt > 3 * 86400e3) { lsDel('atlas.session'); return; }
+  const ci = CHANNELS.indexOf(ch), d = S.data[ch.id];
+  if (!d || d.status !== 'ok') return;
+  if (ch.live || !o.vid) { tune(ci); return; }
+  const s = slotAt(d, Date.now());
+  const inSync = s && s.v.id === o.vid && Math.abs(s.offset - o.t) < 90;
+  if (inSync) { tune(ci); return; }
+  tune(ci, 'resume', 0, 0, { vid: o.vid, t: o.t, title: o.title, src: o.src, behind: true });
 }
 
 /* ---------- Eventos ---------- */
@@ -612,7 +658,8 @@ document.addEventListener('click', e => {
   else if (a === 'tune') tune(+v);
   else if (a === 'demand') tune(+v, 'demand', +el.dataset.i);
   else if (a === 'zap') zap(+v);
-  else if (a === 'restart') { const c = current(); if (c) tune(c.p.chIdx, 'demand', c.p.idx); }
+  else if (a === 'restart') { const c = current(); if (c) { if (c.p.mode === 'resume') S.player.seekTo(0, true); else tune(c.p.chIdx, 'demand', c.p.idx); } }
+  else if (a === 'keep') { const c = current(); if (c) { c.p.behind = false; renderPlayerInfo(); } }
   else if (a === 'nextsrc') { const c = current(); if (c) { c.d.liveIdx = (c.d.liveIdx + 1) % c.d.liveSources.length; c.d.live = c.d.liveSources[c.d.liveIdx]; tune(c.p.chIdx); } }
   else if (a === 'golive') { const c = current(); if (c) tune(c.p.chIdx); }
   else if (a === 'guide') { closePlayer(); S.view = 'guia'; render(); scrollGuideToNow(); }
