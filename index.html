@@ -198,7 +198,7 @@ const CHANNELS = [
   { id:'paisagens', num:'43', name:'Paisagens 4K', group:'Planeta', tint:'#1B2D38', short:'4K', maxDur: 12 * 3600,
     sources:[{n:'Nature Relaxation Films',h:'@NatureRelaxationFilms'},{n:'Scenic Relaxation',h:'@ScenicRelaxation'},{n:'4K Relaxation Channel',h:'@4KRelaxationChannel'},{n:'OceanX',h:'@OceanX'}] },
   { id:'catolica', num:'44', name:'Igreja Católica', short:'Católica', group:'Fé', tint:'#33283A', maxDur: 3 * 3600,
-    sources:[{n:'Padre Paulo Ricardo',h:'@padrepauloricardo'},{n:'Padre Fábio de Melo',h:'@padrefabiodemelo'},{n:'Frei Gilson',h:'@FreiGilson'},{n:'Canção Nova',h:'@cancaonova'},{n:'Cléofas',h:'@CleofasOficial'},{n:'Padre Marcelo Rossi',h:'@padremarcelorossi'}] },
+    sources:[{n:'Padre Paulo Ricardo',h:'@padrepauloricardo'},{n:'Padre Fábio de Melo',h:'@padrefabiodemelo'},{n:'Frei Gilson',h:'@FreiGilson'},{n:'Canção Nova',h:'@cancaonova'},{n:'Padre Reginaldo Manzotti',h:'@PadreReginaldoManzotti',must:'manzotti'},{n:'Padre Marcelo Rossi',h:'@padremarcelorossi'}] },
   { id:'missa', num:'45', name:'Missa ao vivo', short:'Missa', group:'Fé', live:true, tint:'#3A2E22',
     sources:[{n:'TV Aparecida',h:'@TVAparecida'},{n:'TV Canção Nova',h:'@cancaonova'}] },
   { id:'viagens', num:'23', name:'Viagens', group:'Viagens', tint:'#203034',
@@ -245,14 +245,17 @@ function cacheGet(k, ttl){ try { const o = JSON.parse(lsGet(k)); if (o && (!ttl 
 function cacheSet(k, v){ lsSet(k, JSON.stringify({t: Date.now(), v})); }
 
 async function resolveSource(src){
-  const ck = 'atlas.ch2.' + src.h;
-  const c = cacheGet(ck, 0); if (c) return c;
+  const ck = 'atlas.ch3.' + src.h;
+  const c = cacheGet(ck, 0); if (c) return c.none ? null : c;
   let item = null;
   const j = await yt('channels', {part:'contentDetails,snippet', forHandle: src.h}); item = j.items && j.items[0];
   if (!item) {
-    const s = await yt('search', {part:'snippet', type:'channel', q: src.n, maxResults: 1});
-    const id = s.items && s.items[0] && s.items[0].snippet.channelId;
-    if (!id) return null;
+    const s = await yt('search', {part:'snippet', type:'channel', q: src.n, maxResults: 5});
+    const norm = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const must = norm(src.must || src.n).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !['the','channel','padre','canal','official'].includes(w));
+    const hit = (s.items || []).find(i => { const t = norm(i.snippet.title || i.snippet.channelTitle); return must.every(w => t.includes(w)); });
+    const id = hit && hit.snippet.channelId;
+    if (!id) { cacheSet(ck, { none: true }); return null; }
     const j = await yt('channels', {part:'contentDetails,snippet', id});
     item = j.items && j.items[0];
   }
