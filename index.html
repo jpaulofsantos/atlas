@@ -123,7 +123,7 @@ const CHANNELS = [
     sources:[{n:'ABC News',h:'@ABCNews'},{n:'NBC News',h:'@NBCNews'},{n:'CBS News',h:'@CBSNews'}] },
   { id:'uk', num:'04', name:'Notícias Londres', short:'Londres', group:'Notícias', live:true, tint:'#3A2326',
     sources:[{n:'Sky News',h:'@SkyNews'},{n:'BBC News',h:'@BBCNews'},{n:'Times Radio',h:'@TimesRadio'}] },
-  { id:'natureza', num:'03', name:'Natureza', group:'Ciência e espaço', tint:'#203324',
+  { id:'natureza', num:'03', name:'Natureza', group:'Planeta', tint:'#203324',
     sources:[{n:'BBC Earth',h:'@bbcearth'},{n:'National Geographic',h:'@NatGeo'},{n:'Deep Look',h:'@KQEDDeepLook'}] },
   { id:'astronomia', num:'07', name:'Astronomia', group:'Ciência e espaço', tint:'#1E2440',
     sources:[{n:'PBS Space Time',h:'@pbsspacetime'},{n:'StarTalk',h:'@StarTalk'},{n:'Dr. Becky',h:'@DrBecky'},{n:'Cool Worlds',h:'@CoolWorldsLab'},{n:'Scott Manley',h:'@scottmanley'}] },
@@ -141,14 +141,61 @@ const CHANNELS = [
     sources:[{n:'Tennis TV',h:'@TennisTV'},{n:'WTA',h:'@WTA'},{n:'Gill Gross',h:'@GillGross'}] },
   { id:'lancamentos', num:'20', name:'Lançamentos', group:'Ciência e espaço', live:true, tint:'#2A2A2E',
     sources:[{n:'NASASpaceflight',h:'@NASASpaceflight'},{n:'NASA',h:'@NASA'}] },
+  { id:'ciencia', num:'05', name:'Ciência', group:'Ciência e espaço', tint:'#232E3D',
+    sources:[{n:'Veritasium',h:'@veritasium'},{n:'Kurzgesagt',h:'@kurzgesagt'},{n:'Quanta Magazine',h:'@QuantaScienceChannel'},{n:'Steve Mould',h:'@SteveMould'},{n:'Smarter Every Day',h:'@smartereveryday'}] },
+  { id:'cienciapt', num:'06', name:'Ciência em português', group:'Ciência e espaço', tint:'#24332A', short:'Ciência PT',
+    sources:[{n:'Ciência Todo Dia',h:'@CienciaTodoDia'},{n:'Nunca Vi 1 Cientista',h:'@NuncaVi1Cientista'}] },
+  { id:'clima', num:'08', name:'Clima', group:'Planeta', tint:'#1F3330',
+    sources:[{n:'Climate Town',h:'@ClimateTown'},{n:'Just Have a Think',h:'@JustHaveaThink'},{n:'Simon Clark',h:'@SimonClark'},{n:'MetSul Meteorologia',h:'@MetSulMeteorologia'}] },
+  { id:'budismo', num:'11', name:'Budismo', group:'Pensamento', tint:'#3A2E22',
+    sources:[{n:'Plum Village',h:'@plumvillage'},{n:'Buddhist Society of Western Australia',h:'@BuddhistSocietyWA'},{n:'Tergar Meditation Community',h:'@TergarMeditation'},{n:'Monja Coen',h:'@MonjaCoen'},{n:'CEBB Lama Padma Samten',h:'@cebb'}] },
+  { id:'tecnologia', num:'13', name:'Tecnologia', group:'Engenharia', tint:'#232833',
+    sources:[{n:'Asianometry',h:'@Asianometry'},{n:'Real Engineering',h:'@RealEngineering'},{n:'Branch Education',h:'@BranchEducation'},{n:'Applied Science',h:'@AppliedScience'},{n:'Breaking Taps',h:'@BreakingTaps'}] },
+  { id:'computacao', num:'15', name:'Computação', group:'Engenharia', tint:'#1E2440',
+    sources:[{n:'Ben Eater',h:'@BenEater'},{n:'Computerphile',h:'@Computerphile'}] },
+  { id:'aviacao', num:'17', name:'Aviação', group:'Engenharia', tint:'#232E3D',
+    sources:[{n:'Mentour Pilot',h:'@MentourPilot'},{n:'Mustard',h:'@MustardChannel'}] },
+  { id:'energia', num:'19', name:'Energia', group:'Planeta', tint:'#33302A',
+    sources:[{n:'Engineering with Rosie',h:'@EngineeringwithRosie'},{n:'Just Have a Think',h:'@JustHaveaThink'}] },
+  { id:'cidades', num:'21', name:'Cidades e arquitetura', group:'Engenharia', tint:'#2E2638', short:'Cidades',
+    sources:[{n:'Stewart Hicks',h:'@StewartHicks'},{n:'City Beautiful',h:'@CityBeautiful'}] },
+  { id:'oceanos', num:'24', name:'Oceanos', group:'Planeta', tint:'#1B2D38',
+    sources:[{n:'MBARI',h:'@MBARIvideo'},{n:'OceanX',h:'@OceanX'},{n:'Schmidt Ocean Institute',h:'@SchmidtOcean'}] },
+  { id:'evolucao', num:'26', name:'Evolução', group:'Ciência e espaço', tint:'#24332A',
+    sources:[{n:'PBS Eons',h:'@eons'},{n:'Stefan Milo',h:'@StefanMilo'},{n:'Natural History Museum',h:'@NaturalHistoryMuseum'}] },
+  { id:'corpo', num:'27', name:'Corpo humano', group:'Ciência e espaço', tint:'#3A2326',
+    sources:[{n:'Institute of Human Anatomy',h:'@InstituteofHumanAnatomy'},{n:'Medlife Crisis',h:'@MedlifeCrisis'},{n:'Chubbyemu',h:'@chubbyemu'}] },
+  { id:'matematica', num:'28', name:'Matemática', group:'Ciência e espaço', tint:'#1E2440',
+    sources:[{n:'Numberphile',h:'@numberphile'},{n:'Mathologer',h:'@Mathologer'},{n:'Stand-up Maths',h:'@standupmaths'}] },
+  { id:'historia', num:'30', name:'História', group:'História', tint:'#33302A',
+    sources:[{n:'Fall of Civilizations',h:'@FallofCivilizationsPodcast'},{n:'Kings and Generals',h:'@KingsandGenerals'},{n:'Historia Civilis',h:'@HistoriaCivilis'},{n:'toldinstone',h:'@toldinstone'},{n:'Buenas Ideias',h:'@buenasideias'}] },
+  { id:'dochistoria', num:'31', name:'Documentários de história', group:'História', tint:'#3A3121', short:'Doc. história',
+    sources:[{n:'Timeline - World History Documentaries',h:'@TimelineWorldHistoryDocumentaries'},{n:'History Hit',h:'@HistoryHit'},{n:'Absolute History',h:'@AbsoluteHistory'},{n:'Biographics',h:'@Biographics'}] },
+  { id:'arqueologia', num:'32', name:'Arqueologia', group:'História', tint:'#3A2E22',
+    sources:[{n:'Milo Rossi miniminuteman',h:'@miniminuteman773'},{n:'World History Encyclopedia',h:'@WorldHistoryEncyclopedia'}] },
+  { id:'geopolitica', num:'33', name:'Geopolítica', group:'Mundo', tint:'#232833',
+    sources:[{n:'Wendover Productions',h:'@Wendoverproductions'},{n:'Caspian Report',h:'@CaspianReport'},{n:'PolyMatter',h:'@PolyMatter'},{n:'RealLifeLore',h:'@RealLifeLore'},{n:'Professor HOC',h:'@ProfessorHOC'}] },
+  { id:'economia', num:'34', name:'Economia', group:'Mundo', tint:'#203034',
+    sources:[{n:'Money & Macro',h:'@MoneyMacro'},{n:'The Plain Bagel',h:'@ThePlainBagel'},{n:'Patrick Boyle',h:'@PBoyle'}] },
+  { id:'documentarios', num:'35', name:'Documentários', group:'Mundo', tint:'#2A2A2E',
+    sources:[{n:'DW Documentary',h:'@DWDocumentary'},{n:'NOVA PBS',h:'@novapbs'}] },
+  { id:'ciclismo', num:'36', name:'Ciclismo', group:'Esportes', tint:'#24332A',
+    sources:[{n:'GCN Global Cycling Network',h:'@gcn'},{n:'Tour de France',h:'@TourdeFrance'},{n:'Lanterne Rouge',h:'@LanterneRouge'},{n:'Dylan Johnson Cycling',h:'@DylanJohnsonCycling'}] },
+  { id:'treino', num:'37', name:'Ciência do treino', group:'Esportes', tint:'#232E3D', short:'Treino',
+    sources:[{n:'The Running Channel',h:'@TheRunningChannel'},{n:'Global Triathlon Network',h:'@GTN'}] },
+  { id:'slowtv', num:'38', name:'Slow TV', group:'Planeta', tint:'#203324', maxDur: 12 * 3600,
+    sources:[{n:'Rambalac',h:'@Rambalac'},{n:'Nature Relaxation Films',h:'@NatureRelaxationFilms'}] },
+  { id:'marprofundo', num:'22', name:'Mar profundo', group:'Planeta', tint:'#1B2D38', live:true, short:'Mar prof.',
+    sources:[{n:'Nautilus Live',h:'@EVNautilus'},{n:'Schmidt Ocean Institute',h:'@SchmidtOcean'}] },
   { id:'viagens', num:'23', name:'Viagens', group:'Viagens', tint:'#203034',
     sources:[{n:'Rick Steves Europe',h:'@RickStevesEurope'},{n:'Kara and Nate',h:'@KaraandNate'},{n:'Eva zu Beck',h:'@EvazuBeck'},{n:'Lost LeBlanc',h:'@LostLeBlanc'},{n:'Mark Wiens',h:'@MarkWiens'},{n:'Estevam Pelo Mundo',h:'@EstevamPeloMundo'}] },
   { id:'concursos', num:'25', name:'Concursos', group:'Estudos', tint:'#2E2A1E', maxDur: 3600,
     sources:[{n:'Estratégia Concursos',h:'@estrategiaconcursos'},{n:'Gran Concursos',h:'@grancursosonline'},{n:'Direção Concursos',h:'@direcaoconcursos'},{n:'Qconcursos',h:'@qconcursos'},{n:'Folha Dirigida',h:'@folhadirigida'}] }
 ];
+CHANNELS.sort((a, b) => a.num.localeCompare(b.num));
 const GROUPS = ['Todos','Ao vivo', ...Array.from(new Set(CHANNELS.map(c => c.group)))];
 const EPOCH = Date.UTC(2026, 0, 1, 3, 0, 0); // 01/01/2026 00:00 em Brasília
-const MIN_DUR = 180, MAX_DUR = 4 * 3600;
+const MIN_DUR = 180, MAX_DUR = 4 * 3600, CACHE_MAX = 12 * 3600;
 const VIDEO_TTL = 12 * 3600e3, LIVE_TTL = 60 * 60e3;
 
 /* ---------- Estado ---------- */
@@ -212,7 +259,7 @@ async function sourceVideos(src){
     const d = isoDur(v.contentDetails.duration);
     const rr = v.contentDetails.regionRestriction;
     const blocked = rr && ((rr.blocked && rr.blocked.includes('BR')) || (rr.allowed && !rr.allowed.includes('BR')));
-    return d >= MIN_DUR && d <= MAX_DUR && v.snippet.liveBroadcastContent === 'none' && v.status.embeddable !== false && !blocked;
+    return d >= MIN_DUR && d <= CACHE_MAX && v.snippet.liveBroadcastContent === 'none' && v.status.embeddable !== false && !blocked;
   }).map(v => ({ id: v.id, title: v.snippet.title, src: src.n, dur: isoDur(v.contentDetails.duration) }));
   cacheSet(ck, out); return out;
 }
@@ -264,7 +311,7 @@ async function loadAll(){
   CHANNELS.forEach(ch => { S.data[ch.id] = S.data[ch.id] || {status:'loading'}; });
   render();
   const queue = [...CHANNELS]; const workers = [];
-  for (let w = 0; w < 4; w++) workers.push((async () => { while (queue.length) { const ch = queue.shift(); await loadChannel(ch); render(); } })());
+  for (let w = 0; w < 6; w++) workers.push((async () => { while (queue.length) { const ch = queue.shift(); await loadChannel(ch); render(); } })());
   await Promise.all(workers);
   const errs = CHANNELS.map(c => S.data[c.id]).filter(d => d.status === 'error');
   if (errs.length) toast('Erro da API: ' + (/denied|referer|blocked/i.test(errs[0].error) ? 'chave recusada. Confira as restrições da chave no Google Cloud.' : errs[0].error.slice(0, 120)));
