@@ -208,6 +208,7 @@ const CHANNELS = [
 ];
 CHANNELS.sort((a, b) => a.num.localeCompare(b.num));
 const GROUPS = ['Todos','Ao vivo', ...Array.from(new Set(CHANNELS.map(c => c.group)))];
+const APP_VERSION = '1.6 · 06/12 · retomar sessão';
 const EPOCH = Date.UTC(2026, 0, 1, 3, 0, 0); // 01/01/2026 00:00 em Brasília
 const MIN_DUR = 180, CACHE_MIN = 60, MAX_DUR = 4 * 3600, CACHE_MAX = 12 * 3600;
 const VIDEO_TTL = 12 * 3600e3, LIVE_TTL = 6 * 3600e3;
@@ -479,6 +480,7 @@ function viewAjustes(){
     '<div style="margin:12px 0"><label class="field"><input id="key" type="password" value="' + esc(S.key) + '" placeholder="Cole a chave aqui" aria-label="Chave da API" autocomplete="off"></label></div>' +
     '<div class="pad" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" data-act="saveKey">Salvar e carregar</button><button class="btn" data-act="showKey">Mostrar</button>' + (S.key ? '<button class="btn" data-act="delKey">Apagar chave</button>' : '') + '</div>' +
     '<div class="pad" style="margin-top:26px;display:flex;flex-direction:column;gap:10px"><h2>Atualizar programação</h2><p class="small" style="margin:0;line-height:1.5">Os vídeos de cada canal são renovados sozinhos a cada 12 horas. Use para buscar agora.</p><div><button class="btn" data-act="refresh">Atualizar agora</button></div></div>' +
+    '<div class="pad" style="margin-top:26px"><span class="badge">Versão ' + APP_VERSION + '</span></div>' +
     '<div class="pad" style="margin-top:26px"><h2>Como criar a chave</h2><ol class="steps"><li>Abra <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> e crie um projeto.</li><li>Em "APIs e serviços › Biblioteca", ative a <b>YouTube Data API v3</b>.</li><li>Em "Credenciais", crie uma <b>Chave de API</b>.</li><li>Restrinja a chave à YouTube Data API v3 e ao endereço deste site.</li></ol></div>';
 }
 function render(){
