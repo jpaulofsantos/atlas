@@ -1,118 +1,172 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E1014">
+<meta name="theme-color" content="#F6F5F2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Atlas</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F5B544'/%3E%3Cg fill='none' stroke='%230E1014' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M7 16h18M16 7a13 13 0 0 1 0 18a13 13 0 0 1 0-18'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E8572A'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M7 16h18M16 7a13 13 0 0 1 0 18a13 13 0 0 1 0-18'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script>
+(function(){ var t; try { t = localStorage.getItem('atlas.theme'); } catch(e){}
+  if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t); })();
+</script>
 <style>
-:root{--bg:#0E1014;--s1:#171A21;--s2:#1F232C;--line:#2A2F3A;--line2:#232833;--tx:#F3F4F6;--mu:#A3A9B6;--ac:#F5B544;--live:#D93A40}
+:root,[data-theme=light]{
+  --bg:#F6F5F2;--s1:#FFFFFF;--s2:#F3F1EC;--line:#E5E2DB;--line2:#EEEBE5;--tx:#17181C;--mu:#62666F;--mu2:#8A8E96;
+  --ac:#E8572A;--ac-tx:#C2410C;--ac-soft:#FDEEE7;--now:#FFF6F1;--live:#DC2626;--on-ac:#FFFFFF;
+  --vid:#101114;--shadow:0 1px 2px rgba(20,20,20,.04),0 4px 16px rgba(20,20,20,.05);--warn:#FFF7E6;--warn-line:#F5C46B;
+}
+[data-theme=dark]{
+  --bg:#0E1014;--s1:#161920;--s2:#1D2129;--line:#2A2F3A;--line2:#21252E;--tx:#F3F4F6;--mu:#A3A9B6;--mu2:#7F8592;
+  --ac:#FF7A45;--ac-tx:#FF8F60;--ac-soft:#2A1810;--now:#211611;--live:#EF4444;--on-ac:#16120F;
+  --vid:#000;--shadow:none;--warn:#241D10;--warn-line:#8A6A2A;
+}
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 button{font-family:inherit;color:inherit;cursor:pointer}
-a{color:inherit}
-.app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 6px}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:28px;height:28px;border-radius:8px;background:var(--ac);display:flex;align-items:center;justify-content:center}
-h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.02em}
-h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600}
-.iconbtn{width:44px;height:44px;border:0;background:transparent;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#D1D5DB}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 12px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex-shrink:0;height:36px;padding:0 14px;border-radius:18px;font-size:13px;font-weight:500;background:var(--s1);color:#D1D5DB;border:1px solid var(--line)}
-.chip.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
-main{flex:1;padding-bottom:96px}
-.sec{display:flex;align-items:baseline;justify-content:space-between;padding:4px 16px 10px}
-.muted{color:var(--mu)}
-.list{display:flex;flex-direction:column;gap:10px;padding:0 12px}
-.card{display:flex;gap:12px;padding:10px;background:var(--s1);border:1px solid var(--line2);border-radius:16px;text-align:left;width:100%}
-.thumb{width:112px;height:63px;flex-shrink:0;border-radius:10px;background:#232833 center/cover no-repeat;position:relative}
-.num{position:absolute;left:6px;bottom:6px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;background:rgba(14,16,20,.78);padding:2px 6px;border-radius:6px}
-.livetag{position:absolute;left:6px;top:6px;font-size:10px;font-weight:600;letter-spacing:.04em;color:#fff;background:var(--live);padding:2px 6px;border-radius:6px}
-.cbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.row{display:flex;justify-content:space-between;gap:8px}
-.cname{font-size:12px;font-weight:600;color:var(--ac);letter-spacing:.03em;text-transform:uppercase}
+a{color:var(--ac-tx)}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.app{max-width:1360px;margin:0 auto;padding:0 20px 40px}
 .small{font-size:12px;color:var(--mu)}
-.ttl{font-size:15px;font-weight:600;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{height:3px;background:var(--line);border-radius:2px;margin-top:3px}
+h1,h2,h3{margin:0}
+/* topo */
+.top{display:flex;align-items:center;gap:12px;padding:16px 0 14px}
+.brand{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:0}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--ac);display:flex;align-items:center;justify-content:center}
+.brand b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.spacer{flex:1}
+.pillbtn{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--s1);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:7px;color:var(--tx)}
+.pillbtn.on{border-color:var(--ac);color:var(--ac-tx);background:var(--ac-soft)}
+.iconbtn{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--s1);display:inline-flex;align-items:center;justify-content:center;color:var(--tx)}
+.iconbtn.on{border-color:var(--ac);color:var(--ac-tx);background:var(--ac-soft)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 360px;background:var(--s1);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px}
+.vid{position:relative;aspect-ratio:16/9;background:var(--vid)}
+.vid iframe,.vid>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#C9CCD3;text-align:center;padding:20px}
+.pinfo{padding:18px 20px;display:flex;flex-direction:column;gap:10px;border-left:1px solid var(--line);min-width:0}
+.pi-top{display:flex;align-items:center;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.04em}
+.tag.live{background:var(--ac-soft);color:var(--live)}
+.tag.live::before{content:'';width:6px;height:6px;border-radius:3px;background:var(--live)}
+.tag.now{background:var(--s2);color:var(--mu)}
+.tag.alt{background:var(--s2);color:var(--tx)}
+.chno{font-size:12px;font-weight:600;color:var(--mu)}
+.star{width:30px;height:30px;border:0;background:transparent;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--mu2)}
+.star.on{color:#E9A100}
+.pi-cat{font-size:12px;font-weight:600;color:var(--ac-tx)}
+.pi-title{font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--ac);border-radius:2px}
-nav.bot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid #1F232C;padding:8px 8px calc(10px + env(safe-area-inset-bottom))}
-nav.bot .in{max-width:520px;margin:0 auto;display:flex;justify-content:space-around}
-nav.bot button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;padding:6px;font-size:12px;color:var(--mu)}
-nav.bot button.on{color:var(--ac);font-weight:600}
-.empty{margin:24px 16px;padding:20px;background:var(--s1);border:1px solid var(--line);border-radius:16px;line-height:1.5}
-.btn{height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--s1);font-size:14px;font-weight:500}
-.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pi-next{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:3px}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--mu)}
+.ctrls{display:flex;gap:8px}
+.ctrl{flex:1;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--s1);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500}
+.ctrl:hover{background:var(--s2)}
+.ctrl.icon{flex:0 0 48px}
+.behind{background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.btn{height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--s1);font-size:13px;font-weight:600}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--on-ac)}
+.empty-hero{display:flex;flex-direction:column;gap:12px;justify-content:center;height:100%}
+/* painel */
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.cats{display:flex;gap:6px;flex-wrap:wrap;padding:14px 16px 10px;border-bottom:1px solid var(--line2)}
+.cat{height:34px;padding:0 12px;border-radius:999px;border:0;background:transparent;font-size:13px;font-weight:500;color:var(--mu);display:inline-flex;align-items:center;gap:7px}
+.cat:hover{background:var(--s2);color:var(--tx)}
+.cat.on{background:var(--ac);color:var(--on-ac)}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line2)}
+.seg{display:inline-flex;background:var(--s2);border-radius:10px;padding:3px}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:transparent;font-size:12px;font-weight:600;color:var(--mu)}
+.seg button.on{background:var(--s1);color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tbtn{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--s1);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;color:var(--tx)}
+.tbtn.on{border-color:var(--ac);background:var(--ac-soft);color:var(--ac-tx)}
+.tbtn .dot{width:6px;height:6px;border-radius:3px;background:var(--ac)}
 /* guia */
-.guide{overflow:auto;border-top:1px solid #1F232C;max-height:calc(100dvh - 210px)}
-.ghead{display:flex;height:34px;position:sticky;top:0;background:var(--bg);z-index:3;border-bottom:1px solid #1F232C}
-.gcol{width:76px;flex-shrink:0;position:sticky;left:0;background:var(--bg);z-index:2}
-.grow{display:flex;height:64px;border-bottom:1px solid #1A1D24}
-.gch{display:flex;flex-direction:column;justify-content:center;padding-left:14px;gap:2px}
-.gnum{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700}
-.gshort{font-size:10px;font-weight:600;color:var(--mu);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58px}
+.guide{overflow:auto;max-height:620px;position:relative}
+.gh{display:flex;position:sticky;top:0;z-index:4;background:var(--s1);border-bottom:1px solid var(--line)}
+.gcol{flex-shrink:0;position:sticky;left:0;z-index:3;background:var(--s1);border-right:1px solid var(--line)}
+.gh .gcol{display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--mu);height:38px}
+.marks{position:relative;height:38px}
+.mark{position:absolute;top:0;height:38px;border-left:1px solid var(--line);padding:11px 0 0 8px;font-size:11px;color:var(--mu)}
+.nowpill{position:absolute;top:8px;transform:translateX(-50%);background:var(--live);color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 7px;border-radius:6px;z-index:2}
+.grow{display:flex;height:58px;border-bottom:1px solid var(--line2)}
+.grow.playing .gcol{background:var(--now)}
+.grow.playing .gcol::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac)}
+.gch{display:flex;align-items:center;gap:6px;padding:0 6px 0 14px}
+.gch .gtap{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:0;display:flex;flex-direction:column;gap:3px}
+.gmeta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mu)}
+.mini{font-size:9.5px;font-weight:700;letter-spacing:.05em;padding:1px 6px;border-radius:999px;background:var(--ac-soft);color:var(--live)}
+.gname{font-size:13px;font-weight:600}
 .gtrack{position:relative;flex-shrink:0}
-.gblk{position:absolute;top:6px;bottom:6px;border-radius:10px;padding:0 10px;display:flex;flex-direction:column;justify-content:center;gap:2px;background:#161920;border:1px solid #1F232C;text-align:left;overflow:hidden}
-.gblk.now{background:#232833;border-color:#343A47}
-.gnow{position:absolute;top:0;bottom:0;width:2px;background:var(--ac);z-index:1;pointer-events:none}
-/* player */
-.pv{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto}
-.pv .in{max-width:520px;margin:0 auto;padding-bottom:24px}
-.vid{position:relative;width:100%;aspect-ratio:16/9;background:#000}
-.vid iframe,.vid>div{position:absolute;inset:0;width:100%;height:100%}
-.ctrls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:16px}
-.ctrl{height:64px;border-radius:14px;background:var(--s1);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px}
-.ctrl.pri{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:600}
-.up{display:flex;gap:12px;align-items:center;padding:0 16px;margin-bottom:10px}
-.up .t{width:44px;font-size:13px;font-weight:600;color:var(--mu)}
-.up .b{flex:1;min-width:0;padding:10px 12px;background:var(--s1);border-radius:12px;border:0;text-align:left}
-.badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 8px;border-radius:8px;background:#2A2F3A;color:#D1D5DB}
-.field{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;background:var(--s1);border:1px solid var(--line);border-radius:14px;margin:0 16px}
+.gblk{position:absolute;top:6px;bottom:6px;border-radius:9px;padding:0 10px;display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--line2);text-align:left;overflow:hidden;font-size:12.5px;color:var(--tx)}
+.gblk:hover{border-color:var(--mu2)}
+.gblk.now{background:var(--now);border-color:var(--ac)}
+.gblk.now::before{content:'';flex-shrink:0;width:6px;height:6px;border-radius:3px;background:var(--live)}
+.gblk.past{opacity:.55}
+.gblk b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gblk .mono{font-size:10.5px;color:var(--mu);white-space:nowrap}
+.gline{position:absolute;top:0;bottom:0;width:2px;background:var(--live);z-index:2;pointer-events:none}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding:16px}
+.card{display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;transition:transform .15s,border-color .15s}
+.card:hover:not([disabled]){transform:translateY(-2px);border-color:var(--mu2)}
+.thumb{width:100%;aspect-ratio:16/9;background:#232833 center/cover no-repeat;position:relative}
+.num{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:600;background:rgba(14,16,20,.8);color:#fff;padding:2px 7px;border-radius:6px}
+.livetag{position:absolute;left:8px;top:8px;font-size:10px;font-weight:700;letter-spacing:.05em;color:#fff;background:var(--live);padding:2px 7px;border-radius:6px}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.cname{font-size:11px;font-weight:600;color:var(--ac-tx);letter-spacing:.03em;text-transform:uppercase}
+.ttl{font-size:14px;font-weight:600;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* busca/ajustes */
+.field{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
 .field input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--tx);font-size:15px;font-family:inherit}
-.field input::placeholder{color:#8B92A0}
-.pad{padding:0 16px}
-ol.steps{margin:8px 0 0;padding-left:20px;line-height:1.6;color:#D1D5DB;font-size:14px}
-.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#2A2F3A;color:var(--tx);padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;max-width:90vw}
-.tabs{display:none}
-@media (min-width:600px){ .chips{flex-wrap:wrap;overflow:visible} }
-@media (min-width:760px){
-  .app{max-width:1280px;padding:0 24px}
-  header.top{padding:24px 8px 10px;gap:24px}
-  header.top .brand,header.top h1{flex:1}
-  .tabs{display:flex;gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:4px}
-  .tabs button{border:0;background:transparent;height:38px;padding:0 18px;border-radius:10px;font-size:14px;font-weight:500;color:#D1D5DB}
-  .tabs button.on{background:var(--ac);color:var(--bg);font-weight:600}
-  nav.bot{display:none}
-  main{padding-bottom:40px}
-  .chips{padding:12px 8px 16px;flex-wrap:wrap}
-  .sec{padding:4px 8px 14px}
-  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;padding:0 8px}
-  .card{flex-direction:column;padding:0;overflow:hidden;gap:0;transition:transform .15s,border-color .15s}
-  .card:hover:not([disabled]){transform:translateY(-3px);border-color:#3A4150}
-  .card .thumb{width:100%;height:auto;aspect-ratio:16/9;border-radius:0}
-  .card .cbody{padding:12px 14px 14px;gap:5px}
-  #results .card{flex-direction:row;padding:10px;gap:12px}
-  #results .card .thumb{width:120px;aspect-ratio:16/9;border-radius:8px}
-  #results .card .cbody{padding:0}
-  .guide{max-height:calc(100vh - 230px);border:1px solid #1F232C;border-radius:16px}
-  .field{margin:0 8px;max-width:640px}
-  .pad{padding:0 8px}
-  .pv .in{max-width:1100px;padding:0 24px 32px}
-  .pv .vid{border-radius:16px;overflow:hidden}
-  .ctrls{max-width:640px}
+.field input::placeholder{color:var(--mu2)}
+.res{display:flex;flex-direction:column;gap:8px;padding:0 16px 16px}
+.ritem{display:flex;gap:12px;align-items:center;padding:8px;border:1px solid var(--line2);border-radius:12px;background:var(--s1);text-align:left}
+.ritem:hover{border-color:var(--mu2)}
+.ritem .thumb{width:112px;flex-shrink:0;border-radius:8px}
+.sec{padding:20px}
+.sec h2{font-size:16px;margin-bottom:6px}
+ol.steps{margin:8px 0 0;padding-left:20px;line-height:1.7;font-size:14px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;max-width:90vw}
+.noKey{padding:28px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+@media (max-width:900px){
+  .app{padding:0 12px 32px}
+  .hero{display:contents}
+  .vidwrap{position:sticky;top:0;z-index:10;margin:0 -12px;background:var(--vid)}
+  .pinfo{border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;background:var(--s1);padding:14px 16px;margin-bottom:12px}
+  .guide{max-height:none}
+}
+@media (max-width:600px){
+  .cats,.tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .cats::-webkit-scrollbar,.tools::-webkit-scrollbar{display:none}
+  .cat,.tbtn,.seg{flex-shrink:0}
+  .tools .spacer{flex:0 0 4px}
+  .top{padding:12px 0 10px;gap:8px}
+  .hide-sm{display:none}
+  .pi-title{font-size:17px}
+  .cards{grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+  .cbody{padding:10px}
+  .ttl{font-size:13px}
 }
 </style>
 </head>
 <body>
-<div class="app" id="app"></div>
-<div class="pv" id="pv" hidden></div>
+<div class="app">
+  <header class="top" id="top"></header>
+  <section class="hero" id="hero">
+    <div class="vidwrap"><div class="vid" id="vid"><div class="ph" id="ph"></div></div></div>
+    <div class="pinfo" id="pinfo"></div>
+  </section>
+  <main id="main"></main>
+</div>
 <script>
 'use strict';
 /* ---------- Canais ---------- */
@@ -208,7 +262,7 @@ const CHANNELS = [
 ];
 CHANNELS.sort((a, b) => a.num.localeCompare(b.num));
 const GROUPS = ['Todos','Ao vivo', ...Array.from(new Set(CHANNELS.map(c => c.group)))];
-const APP_VERSION = '1.6 · 06/12 · retomar sessão';
+const APP_VERSION = '2.0 · 08/12 · novo visual e tema claro/escuro';
 const EPOCH = Date.UTC(2026, 0, 1, 3, 0, 0); // 01/01/2026 00:00 em Brasília
 const MIN_DUR = 180, CACHE_MIN = 60, MAX_DUR = 4 * 3600, CACHE_MAX = 12 * 3600;
 const VIDEO_TTL = 12 * 3600e3, LIVE_TTL = 6 * 3600e3;
@@ -216,7 +270,8 @@ const VIDEO_TTL = 12 * 3600e3, LIVE_TTL = 6 * 3600e3;
 /* ---------- Estado ---------- */
 const S = {
   key: lsGet('atlas.key') || '',
-  view: 'agora', filter: 'Todos',
+  view: 'tv', filter: 'Todos', mode: lsGet('atlas.layout') || 'guia', onlyFav: false, tShift: 0,
+  favs: new Set(JSON.parse(lsGet('atlas.favs') || '[]')),
   q: '', qType: 'Tudo', qDur: 'Qualquer', qLive: false,
   data: {},          // id -> {status, videos, total, live, error}
   player: null, playing: null // {chIdx, mode:'live'|'sched'|'demand', vid, idx}
@@ -369,78 +424,131 @@ function slotsBetween(d, t0, t1){
 }
 
 /* ---------- Ícones ---------- */
+const sv = (p, w) => '<svg width="' + (w || 18) + '" height="' + (w || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
 const I = {
-  search:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
-  tv:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8"/></svg>',
-  grid:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>',
-  gear:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
-  back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
-  up:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
-  down:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
-  restart:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
-  live:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>',
-  logo:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E1014" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>'
+  search: sv('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+  gear: sv('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'),
+  sun: sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  moon: sv('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'),
+  globe: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>',
+  star: sv('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>', 16),
+  starOn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+  left: sv('<path d="m15 18-6-6 6-6"/>', 16), right: sv('<path d="m9 18 6-6-6-6"/>', 16),
+  vol: sv('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>', 16),
+  mute: sv('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/>', 16),
+  fs: sv('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', 16),
+  restart: sv('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>', 16),
+  live: sv('<circle cx="12" cy="12" r="2.5"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4"/>', 16),
+  swap: sv('<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>', 16),
+  play: sv('<circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/>', 44)
 };
+const GI = {
+  'Todos': '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  'Ao vivo': '<circle cx="12" cy="12" r="2.5"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4"/>',
+  'Notícias': '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/>',
+  'Ciência e espaço': '<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
+  'Planeta': '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5-6"/>',
+  'Pensamento': '<path d="M12 21c-4-2-7-5-7-9a7 7 0 0 1 14 0c0 4-3 7-7 9z"/><path d="M12 7v6M9 10h6"/>',
+  'Engenharia': '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+  'História': '<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6"/>',
+  'Mundo': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>',
+  'Esportes': '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  'Viagens': '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  'Estudos': '<path d="M2 6c3-1.5 6.5-1.5 10 0v14c-3.5-1.5-7-1.5-10 0zM22 6c-3-1.5-6.5-1.5-10 0v14c3.5-1.5 7-1.5 10 0z"/>',
+  'Bem-estar': '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+  'Fé': '<path d="M12 2v20M7 7h10"/>'
+};
+const gIcon = g => sv(GI[g] || GI['Todos'], 15);
 const thumb = id => 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
+const isSmall = () => window.innerWidth < 600;
 
-/* ---------- Telas ---------- */
-function chips(list, sel, act){ return '<div class="chips">' + list.map(x => '<button class="chip' + (x === sel ? ' on' : '') + '" data-act="' + act + '" data-v="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div>'; }
-function nav(){
-  const b = (v, ic, l) => '<button class="' + (S.view === v ? 'on' : '') + '" data-act="view" data-v="' + v + '">' + ic + l + '</button>';
-  return '<nav class="bot"><div class="in">' + b('agora', I.tv, 'Agora') + b('guia', I.grid, 'Guia') + b('busca', I.search, 'Busca') + b('ajustes', I.gear, 'Ajustes') + '</div></nav>';
+/* ---------- Topo e tema ---------- */
+function theme(){ return document.documentElement.getAttribute('data-theme') || 'light'; }
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t); lsSet('atlas.theme', t);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#0E1014' : '#F6F5F2';
 }
-function noKey(){
-  return '<div class="empty"><h2 style="margin-bottom:8px">Falta só a chave da API</h2><p class="muted" style="margin:0 0 14px">Cole sua chave da YouTube Data API em Ajustes. Ela fica salva só neste aparelho.</p><button class="btn pri" data-act="view" data-v="ajustes">Ir para Ajustes</button></div>';
+function renderTop(){
+  const dark = theme() === 'dark';
+  document.getElementById('top').innerHTML =
+    '<button class="brand" data-act="view" data-v="tv" aria-label="Atlas, início"><span class="logo">' + I.globe + '</span><b>Atlas</b></button>' +
+    '<span class="spacer"></span>' +
+    '<button class="pillbtn' + (S.view === 'busca' ? ' on' : '') + '" data-act="view" data-v="' + (S.view === 'busca' ? 'tv' : 'busca') + '">' + I.search + '<span class="hide-sm">Buscar</span></button>' +
+    '<button class="iconbtn" data-act="theme" aria-label="' + (dark ? 'Mudar para tema claro' : 'Mudar para tema escuro') + '" title="' + (dark ? 'Tema claro' : 'Tema escuro') + '">' + (dark ? I.sun : I.moon) + '</button>' +
+    '<button class="iconbtn' + (S.view === 'ajustes' ? ' on' : '') + '" data-act="view" data-v="' + (S.view === 'ajustes' ? 'tv' : 'ajustes') + '" aria-label="Ajustes">' + I.gear + '</button>';
 }
+
+/* ---------- Informações do canal ---------- */
 function nowInfo(ch, t){
   const d = S.data[ch.id];
   if (!d || d.status === 'loading' || !d.status) return { loading: true };
   if (d.status === 'error') return { err: 'Erro ao carregar: ' + d.error };
   if (d.status === 'empty') return { err: ch.live ? 'Nenhuma transmissão no ar agora' : 'Nenhum vídeo disponível' };
-  if (ch.live) return { live: true, logo: d.live.thumb, title: d.live.vid ? d.live.title : 'Ao vivo agora', src: d.live.src, pct: 100, left: 'Ao vivo', next: 'Transmissão contínua' + (d.liveSources.length > 1 ? ' · ' + d.liveSources.length + ' fontes' : '') };
+  if (ch.live) return { live: true, logo: d.live.thumb, title: d.live.vid ? d.live.title : 'Ao vivo agora', src: d.live.src, pct: 100, left: 'Ao vivo', next: 'Transmissão contínua' };
   const s = slotAt(d, t), n = nextSlots(d, s, 1)[0];
   return { v: s.v, title: s.v.title, src: s.v.src, pct: Math.round(s.offset / s.v.dur * 100), left: mins((s.end - t) / 1000), next: n.v.title + ' · ' + hhmm(n.start) };
 }
-function viewAgora(){
-  if (!S.key) return noKey();
-  const t = Date.now();
-  const list = CHANNELS.filter(c => S.filter === 'Todos' || c.group === S.filter || (S.filter === 'Ao vivo' && c.live));
-  return chips(GROUPS, S.filter, 'filter') +
-    '<div class="sec"><h2>Passando agora</h2><span class="small">' + list.length + (list.length === 1 ? ' canal' : ' canais') + '</span></div>' +
-    '<div class="list">' + list.map(ch => {
-      const n = nowInfo(ch, t), ci = CHANNELS.indexOf(ch);
-      const bg = n.v ? 'background-image:url(' + thumb(n.v.id) + ')' : n.logo ? 'background:' + ch.tint + ' url(' + n.logo + ') center/auto 70% no-repeat' : 'background-color:' + ch.tint;
-      return '<button class="card" data-act="tune" data-v="' + ci + '"' + (n.loading || n.err ? ' disabled' : '') + '>' +
-        '<div class="thumb" style="' + bg + '"><span class="num">' + ch.num + '</span>' + (ch.live ? '<span class="livetag">AO VIVO</span>' : '') + '</div>' +
-        '<div class="cbody"><div class="row"><span class="cname ell">' + esc(ch.name) + '</span><span class="small">' + esc(n.left || '') + '</span></div>' +
-        (n.loading ? '<span class="small">Carregando…</span>' : n.err ? '<span class="small">' + esc(n.err) + '</span>' :
-          '<span class="ttl">' + esc(n.title) + '</span><span class="small ell">' + esc(n.src) + '</span><div class="bar"><i style="width:' + n.pct + '%"></i></div><span class="small ell">A seguir · ' + esc(n.next) + '</span>') +
-        '</div></button>';
-    }).join('') + '</div>';
+function visibleChannels(){
+  return CHANNELS.filter(c => (S.filter === 'Todos' || c.group === S.filter || (S.filter === 'Ao vivo' && c.live)) && (!S.onlyFav || S.favs.has(c.id)));
 }
-function viewGuia(){
+function starBtn(ch){
+  const on = S.favs.has(ch.id);
+  return '<button class="star' + (on ? ' on' : '') + '" data-act="fav" data-v="' + ch.id + '" aria-label="' + (on ? 'Tirar dos favoritos' : 'Adicionar aos favoritos') + '">' + (on ? I.starOn : I.star) + '</button>';
+}
+
+/* ---------- Telas ---------- */
+function noKey(){
+  return '<div class="panel"><div class="noKey"><h2>Falta só a chave da API</h2><p class="small" style="margin:0;font-size:14px">Cole sua chave da YouTube Data API em Ajustes. Ela fica salva só neste aparelho.</p><button class="btn pri" data-act="view" data-v="ajustes">Ir para Ajustes</button></div></div>';
+}
+function viewTV(){
   if (!S.key) return noKey();
-  const PX = window.innerWidth >= 760 ? 6 : 4, now = Date.now();
-  const t0 = Math.floor((now - 15 * 60e3) / (30 * 60e3)) * 30 * 60e3, t1 = t0 + 3 * 3600e3;
+  const list = visibleChannels();
+  const cats = GROUPS.map(g => '<button class="cat' + (g === S.filter ? ' on' : '') + '" data-act="filter" data-v="' + esc(g) + '">' + gIcon(g) + esc(g) + '</button>').join('');
+  const tools = '<div class="seg" role="group" aria-label="Formato"><button class="' + (S.mode === 'guia' ? 'on' : '') + '" data-act="layout" data-v="guia">Guia</button><button class="' + (S.mode === 'cards' ? 'on' : '') + '" data-act="layout" data-v="cards">Cards</button></div>' +
+    '<button class="tbtn' + (S.onlyFav ? ' on' : '') + '" data-act="onlyFav">' + (S.onlyFav ? I.starOn : I.star) + 'Favoritos</button>' +
+    '<span class="spacer"></span>' +
+    (S.mode === 'guia' ? '<button class="tbtn" data-act="shift" data-v="-30" aria-label="30 minutos antes">' + I.left + '30m</button><button class="tbtn' + (S.tShift === 0 ? ' on' : '') + '" data-act="shift" data-v="0"><span class="dot"></span>Agora</button><button class="tbtn" data-act="shift" data-v="30" aria-label="30 minutos depois">30m' + I.right + '</button>' : '');
+  let body;
+  if (!list.length) body = '<p class="small" style="padding:24px;text-align:center;font-size:14px">' + (S.onlyFav ? 'Nenhum favorito aqui. Toque na estrela de um canal para adicionar.' : 'Nenhum canal neste filtro.') + '</p>';
+  else body = S.mode === 'cards' ? viewCards(list) : viewGuide(list);
+  return '<section class="panel"><div class="cats">' + cats + '</div><div class="tools">' + tools + '</div>' + body + '</section>';
+}
+function viewGuide(list){
+  const sm = isSmall(), PX = sm ? 4 : 6, COL = sm ? 124 : 220, now = Date.now();
+  const t0 = Math.floor((now - 15 * 60e3) / (30 * 60e3)) * 30 * 60e3 + S.tShift * 60e3, t1 = t0 + 3 * 3600e3;
   const W = (t1 - t0) / 60e3 * PX, x = t => (t - t0) / 60e3 * PX;
-  const list = CHANNELS.filter(c => S.filter === 'Todos' || c.group === S.filter || (S.filter === 'Ao vivo' && c.live));
-  let marks = ''; for (let t = t0; t < t1; t += 30 * 60e3) marks += '<span class="small" style="position:absolute;left:' + (x(t) + 4) + 'px;top:9px">' + hhmm(t) + '</span>';
+  let marks = ''; for (let t = t0; t < t1; t += 30 * 60e3) marks += '<span class="mark mono" style="left:' + x(t) + 'px">' + hhmm(t) + '</span>';
+  const nowIn = now >= t0 && now < t1;
+  if (nowIn) marks += '<span class="nowpill" style="left:' + x(now) + 'px">AGORA</span>';
+  const day = new Date(now).toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '').toUpperCase();
+  const playingId = S.playing ? CHANNELS[S.playing.chIdx].id : null;
   const rows = list.map(ch => {
     const ci = CHANNELS.indexOf(ch), d = S.data[ch.id];
     let blocks = '';
-    if (ch.live && d && d.status === 'ok') blocks = '<button class="gblk now" data-act="tune" data-v="' + ci + '" style="left:2px;width:' + (W - 4) + 'px"><span class="ell" style="font-size:13px;font-weight:600">' + esc(d.live.vid ? d.live.title : 'Transmissão ao vivo') + '</span><span class="small ell">Ao vivo · ' + esc(d.live.src) + '</span></button>';
+    if (ch.live && d && d.status === 'ok') blocks = '<button class="gblk now" data-act="tune" data-v="' + ci + '" style="left:4px;width:' + (W - 8) + 'px"><b>' + esc(d.live.vid ? d.live.title : 'Transmissão ao vivo') + '</b><span class="mono">' + esc(d.live.src) + '</span></button>';
     else if (d && d.status === 'ok' && !ch.live) blocks = slotsBetween(d, t0, t1).map(s => {
-      const l = Math.max(0, x(s.start)) + 2, r = Math.min(W, x(s.end)) - 2, isNow = s.start <= now && s.end > now;
-      return '<button class="gblk' + (isNow ? ' now' : '') + '" data-act="' + (isNow ? 'tune' : 'demand') + '" data-v="' + ci + '" data-i="' + s.idx + '" style="left:' + l + 'px;width:' + Math.max(8, r - l) + 'px"><span class="ell" style="font-size:13px;font-weight:600">' + esc(s.v.title) + '</span><span class="small ell">' + hhmm(s.start) + ' · ' + esc(s.v.src) + '</span></button>';
+      const l = Math.max(0, x(s.start)) + 2, r = Math.min(W, x(s.end)) - 2, isNow = s.start <= now && s.end > now, past = s.end <= now;
+      return '<button class="gblk' + (isNow ? ' now' : past ? ' past' : '') + '" data-act="' + (isNow ? 'tune' : 'demand') + '" data-v="' + ci + '" data-i="' + s.idx + '" style="left:' + l + 'px;width:' + Math.max(8, r - l) + 'px" title="' + esc(s.v.title + ' · ' + s.v.src) + '"><b>' + esc(s.v.title) + '</b><span class="mono">' + hhmm(s.start) + ' – ' + hhmm(s.end) + '</span></button>';
     }).join('');
-    else blocks = '<span class="small" style="position:absolute;left:12px;top:24px">' + (d && d.status === 'loading' ? 'Carregando…' : 'Sem programação') + '</span>';
-    return '<div class="grow"><div class="gcol gch"><span class="gnum">' + ch.num + '</span><span class="gshort">' + esc(ch.short || ch.name) + '</span></div><div class="gtrack" style="width:' + W + 'px">' + blocks + '</div></div>';
+    else blocks = '<span class="small" style="position:absolute;left:12px;top:21px">' + (d && d.status === 'loading' ? 'Carregando…' : d && d.status === 'error' ? 'Erro ao carregar' : 'Sem programação') + '</span>';
+    return '<div class="grow' + (ch.id === playingId ? ' playing' : '') + '"><div class="gcol gch" style="width:' + COL + 'px"><button class="gtap" data-act="tune" data-v="' + ci + '"' + (d && d.status === 'ok' ? '' : ' disabled') + '><span class="gmeta"><span class="mono">CH ' + ch.num + '</span>' + (ch.live ? '<span class="mini">AO VIVO</span>' : '') + '</span><span class="gname ell">' + esc(sm ? (ch.short || ch.name) : ch.name) + '</span></button>' + (sm ? '' : starBtn(ch)) + '</div><div class="gtrack" style="width:' + W + 'px">' + blocks + '</div></div>';
   }).join('');
-  return chips(GROUPS, S.filter, 'filter') +
-    '<div class="guide" id="guide"><div style="width:' + (W + 76) + 'px;position:relative">' +
-    '<div class="ghead"><div class="gcol"></div><div style="position:relative;width:' + W + 'px">' + marks + '</div></div>' +
-    '<div style="position:relative"><div class="gnow" style="left:' + (76 + x(now)) + 'px"></div>' + rows + '</div></div></div>' +
-    '<p class="small pad" style="margin-top:10px">Toque no que está passando para entrar ao vivo, ou em outro horário para assistir agora.</p>';
+  return '<div class="guide" id="guide"><div style="width:' + (W + COL) + 'px;position:relative">' +
+    '<div class="gh"><div class="gcol" style="width:' + COL + 'px"><span>CANAIS (' + list.length + ')</span>' + (sm ? '' : '<span class="mono">' + day + ' • ' + hhmm(now) + '</span>') + '</div><div class="marks" style="width:' + W + 'px">' + marks + '</div></div>' +
+    '<div style="position:relative">' + (nowIn ? '<div class="gline" style="left:' + (COL + x(now)) + 'px"></div>' : '') + rows + '</div></div></div>';
+}
+function viewCards(list){
+  const t = Date.now();
+  return '<div class="cards">' + list.map(ch => {
+    const n = nowInfo(ch, t), ci = CHANNELS.indexOf(ch);
+    const bg = n.v ? 'background-image:url(' + thumb(n.v.id) + ')' : n.logo ? 'background:' + ch.tint + ' url(' + n.logo + ') center/auto 64% no-repeat' : 'background-color:' + ch.tint;
+    return '<button class="card" data-act="tune" data-v="' + ci + '"' + (n.loading || n.err ? ' disabled' : '') + '>' +
+      '<div class="thumb" style="' + bg + '"><span class="num mono">CH ' + ch.num + '</span>' + (ch.live ? '<span class="livetag">AO VIVO</span>' : '') + '</div>' +
+      '<div class="cbody"><div class="row"><span class="cname ell">' + esc(ch.name) + '</span><span class="small">' + esc(n.left || '') + '</span></div>' +
+      (n.loading ? '<span class="small">Carregando…</span>' : n.err ? '<span class="small">' + esc(n.err) + '</span>' :
+        '<span class="ttl">' + esc(n.title) + '</span><span class="small ell">' + esc(n.src) + '</span><div class="bar" style="height:3px"><i style="width:' + n.pct + '%"></i></div><span class="small ell">A seguir · ' + esc(n.next) + '</span>') +
+      '</div></button>';
+  }).join('') + '</div>';
 }
 function viewBusca(){
   if (!S.key) return noKey();
@@ -451,7 +559,7 @@ function viewBusca(){
       const hay = (ch.name + ' ' + ch.group + ' ' + ch.sources.map(s => s.n).join(' ')).toLowerCase();
       if ((!q || hay.includes(q)) && (!S.qLive || ch.live) && S.qDur === 'Qualquer') {
         const n = nowInfo(ch, now);
-        res.push({ act:'tune', ci, i:'', kind: ch.live ? 'CANAL AO VIVO' : 'CANAL', title: ch.num + ' · ' + ch.name, meta: ch.sources.map(s => s.n).join(', '), img: n.v ? thumb(n.v.id) : '', tint: ch.tint });
+        res.push({ act:'tune', ci, i:'', kind: (ch.live ? 'CANAL AO VIVO · CH ' : 'CANAL · CH ') + ch.num, title: ch.name, meta: ch.sources.map(s => s.n).join(', '), img: n.v ? thumb(n.v.id) : '', tint: ch.tint });
       }
     }
     if (S.qType !== 'Canais' && !S.qLive && d && d.videos && q) {
@@ -460,40 +568,40 @@ function viewBusca(){
         if (S.qDur === 'Até 15 min' && v.dur > 900) return;
         if (S.qDur === '15–40 min' && (v.dur < 900 || v.dur > 2400)) return;
         if (S.qDur === 'Mais de 40 min' && v.dur <= 2400) return;
-        res.push({ act:'demand', ci, i, kind: 'PROGRAMA · CANAL ' + ch.num, title: v.title, meta: v.src + ' · ' + mins(v.dur), img: thumb(v.id), tint: ch.tint });
+        res.push({ act:'demand', ci, i, kind: 'PROGRAMA · CH ' + ch.num + ' ' + ch.name.toUpperCase(), title: v.title, meta: v.src + ' · ' + mins(v.dur), img: thumb(v.id), tint: ch.tint });
       });
     }
   });
-  return '<div style="padding:4px 0 10px"><label class="field"><span style="color:var(--mu)">' + I.search + '</span><input id="q" type="search" value="' + esc(S.q) + '" placeholder="Canais, programas, fontes…" aria-label="Buscar canais, programas ou fontes" autocomplete="off"></label></div>' +
-    chips(['Tudo','Canais','Programas'], S.qType, 'qType') +
-    '<div class="chips" style="padding-top:0">' + ['Qualquer','Até 15 min','15–40 min','Mais de 40 min'].map(x => '<button class="chip' + (x === S.qDur ? ' on' : '') + '" data-act="qDur" data-v="' + x + '">' + (x === 'Qualquer' ? 'Qualquer duração' : x) + '</button>').join('') +
-    '<button class="chip' + (S.qLive ? ' on' : '') + '" data-act="qLive">Só ao vivo</button></div>' +
-    '<div class="sec"><span class="small" style="font-weight:600;letter-spacing:.04em">' + (q ? res.length + ' RESULTADOS' : 'CANAIS') + '</span></div>' +
-    '<div class="list" id="results">' + (res.length ? res.slice(0, 80).map(r =>
-      '<button class="card" data-act="' + r.act + '" data-v="' + r.ci + '" data-i="' + r.i + '"><div class="thumb" style="width:88px;height:50px;' + (r.img ? 'background-image:url(' + r.img + ')' : 'background-color:' + r.tint) + '"></div><div class="cbody"><span class="cname" style="font-size:11px">' + esc(r.kind) + '</span><span class="ell" style="font-size:14px;font-weight:600">' + esc(r.title) + '</span><span class="small ell">' + esc(r.meta) + '</span></div></button>'
-    ).join('') : '<p class="small" style="text-align:center;margin-top:16px">Nada encontrado com esses filtros.</p>') + '</div>';
+  const seg = (list, sel, act) => '<div class="seg">' + list.map(([v, l]) => '<button class="' + (v === sel ? 'on' : '') + '" data-act="' + act + '" data-v="' + v + '">' + l + '</button>').join('') + '</div>';
+  return '<section class="panel"><div style="padding:16px 16px 10px"><label class="field"><span style="color:var(--mu);display:flex">' + I.search + '</span><input id="q" type="search" value="' + esc(S.q) + '" placeholder="Canais, programas, fontes…" aria-label="Buscar canais, programas ou fontes" autocomplete="off"></label></div>' +
+    '<div class="tools">' + seg([['Tudo','Tudo'],['Canais','Canais'],['Programas','Programas']], S.qType, 'qType') +
+    seg([['Qualquer','Qualquer duração'],['Até 15 min','Até 15 min'],['15–40 min','15–40 min'],['Mais de 40 min','+40 min']], S.qDur, 'qDur') +
+    '<button class="tbtn' + (S.qLive ? ' on' : '') + '" data-act="qLive">' + I.live + 'Só ao vivo</button></div>' +
+    '<div style="padding:12px 16px 8px" class="lbl">' + (q ? res.length + ' RESULTADOS' : 'CANAIS') + '</div>' +
+    '<div class="res" id="results">' + (res.length ? res.slice(0, 80).map(r =>
+      '<button class="ritem" data-act="' + r.act + '" data-v="' + r.ci + '" data-i="' + r.i + '"><div class="thumb" style="' + (r.img ? 'background-image:url(' + r.img + ')' : 'background-color:' + r.tint) + '"></div><div class="cbody" style="padding:0"><span class="cname" style="font-size:10.5px">' + esc(r.kind) + '</span><span class="ell" style="font-size:14px;font-weight:600">' + esc(r.title) + '</span><span class="small ell">' + esc(r.meta) + '</span></div></button>'
+    ).join('') : '<p class="small" style="text-align:center;font-size:14px">Nada encontrado com esses filtros.</p>') + '</div></section>';
 }
 function viewAjustes(){
-  return '<div class="pad" style="display:flex;flex-direction:column;gap:14px">' +
-    '<h2>Chave da YouTube Data API</h2>' +
-    '<p class="small" style="margin:0;line-height:1.5">Fica salva só neste navegador. Não vai para nenhum servidor além do próprio YouTube.</p></div>' +
-    '<div style="margin:12px 0"><label class="field"><input id="key" type="password" value="' + esc(S.key) + '" placeholder="Cole a chave aqui" aria-label="Chave da API" autocomplete="off"></label></div>' +
-    '<div class="pad" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" data-act="saveKey">Salvar e carregar</button><button class="btn" data-act="showKey">Mostrar</button>' + (S.key ? '<button class="btn" data-act="delKey">Apagar chave</button>' : '') + '</div>' +
-    '<div class="pad" style="margin-top:26px;display:flex;flex-direction:column;gap:10px"><h2>Atualizar programação</h2><p class="small" style="margin:0;line-height:1.5">Os vídeos de cada canal são renovados sozinhos a cada 12 horas. Use para buscar agora.</p><div><button class="btn" data-act="refresh">Atualizar agora</button></div></div>' +
-    '<div class="pad" style="margin-top:26px"><span class="badge">Versão ' + APP_VERSION + '</span></div>' +
-    '<div class="pad" style="margin-top:26px"><h2>Como criar a chave</h2><ol class="steps"><li>Abra <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> e crie um projeto.</li><li>Em "APIs e serviços › Biblioteca", ative a <b>YouTube Data API v3</b>.</li><li>Em "Credenciais", crie uma <b>Chave de API</b>.</li><li>Restrinja a chave à YouTube Data API v3 e ao endereço deste site.</li></ol></div>';
+  return '<section class="panel"><div class="sec"><h2>Chave da YouTube Data API</h2><p class="small" style="margin:0 0 12px;font-size:13px;line-height:1.5">Fica salva só neste navegador. Não vai para nenhum servidor além do próprio YouTube.</p>' +
+    '<label class="field" style="max-width:560px"><input id="key" type="password" value="' + esc(S.key) + '" placeholder="Cole a chave aqui" aria-label="Chave da API" autocomplete="off"></label>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" data-act="saveKey">Salvar e carregar</button><button class="btn" data-act="showKey">Mostrar</button>' + (S.key ? '<button class="btn" data-act="delKey">Apagar chave</button>' : '') + '</div></div>' +
+    '<div class="sec" style="border-top:1px solid var(--line2)"><h2>Aparência</h2><div class="seg"><button class="' + (theme() === 'light' ? 'on' : '') + '" data-act="setTheme" data-v="light">Claro</button><button class="' + (theme() === 'dark' ? 'on' : '') + '" data-act="setTheme" data-v="dark">Escuro</button></div></div>' +
+    '<div class="sec" style="border-top:1px solid var(--line2)"><h2>Atualizar programação</h2><p class="small" style="margin:0 0 12px;font-size:13px;line-height:1.5">Os vídeos de cada canal são renovados sozinhos a cada 12 horas. Use para buscar agora.</p><button class="btn" data-act="refresh">Atualizar agora</button></div>' +
+    '<div class="sec" style="border-top:1px solid var(--line2)"><h2>Como criar a chave</h2><ol class="steps"><li>Abra <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> e crie um projeto.</li><li>Em "APIs e serviços › Biblioteca", ative a <b>YouTube Data API v3</b>.</li><li>Em "Credenciais", crie uma <b>Chave de API</b>.</li><li>Restrinja a chave à YouTube Data API v3 e ao endereço deste site.</li></ol>' +
+    '<p style="margin-top:18px"><span class="tag alt mono">Versão ' + APP_VERSION + '</span></p></div></section>';
 }
 function render(){
-  const app = document.getElementById('app');
-  const keepScroll = document.getElementById('guide') ? document.getElementById('guide').scrollLeft : null;
+  renderTop();
+  const g = document.getElementById('guide'), keepScroll = g ? g.scrollLeft : null;
   const qFocus = document.activeElement && document.activeElement.id === 'q';
-  const body = S.view === 'agora' ? viewAgora() : S.view === 'guia' ? viewGuia() : S.view === 'busca' ? viewBusca() : viewAjustes();
-  const title = { agora: '<div class="brand"><div class="logo">' + I.logo + '</div><h1>Atlas</h1></div>', guia: '<h1>Guia</h1>', busca: '<h1>Busca</h1>', ajustes: '<h1>Ajustes</h1>' }[S.view];
-  const right = S.view === 'busca' || S.view === 'ajustes' ? '' : '<button class="iconbtn" data-act="view" data-v="busca" aria-label="Buscar">' + I.search + '</button>';
-  const tabs = '<div class="tabs">' + [['agora','Agora'],['guia','Guia'],['busca','Busca'],['ajustes','Ajustes']].map(([v,l]) => '<button class="' + (S.view === v ? 'on' : '') + '" data-act="view" data-v="' + v + '">' + l + '</button>').join('') + '</div>';
-  app.innerHTML = '<header class="top">' + title + tabs + right + '</header><main>' + body + '</main>' + nav();
-  const g = document.getElementById('guide');
-  if (g) { if (keepScroll !== null) g.scrollLeft = keepScroll; }
+  const hero = document.getElementById('hero');
+  const hideHero = S.view === 'ajustes' || !S.key;
+  if (hideHero && !hero.hidden && S.player && S.player.pauseVideo) S.player.pauseVideo();
+  hero.hidden = hideHero;
+  if (!S.playing) renderEmptyHero();
+  document.getElementById('main').innerHTML = S.view === 'busca' ? viewBusca() : S.view === 'ajustes' ? viewAjustes() : viewTV();
+  const g2 = document.getElementById('guide'); if (g2 && keepScroll !== null) g2.scrollLeft = keepScroll;
   if (qFocus) { const q = document.getElementById('q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
 }
 
@@ -504,30 +612,35 @@ function loadYT(){
   ytReady = new Promise(res => { window.onYouTubeIframeAPIReady = res; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); });
   return ytReady;
 }
-function playerShell(){
-  const pv = document.getElementById('pv');
-  if (pv.querySelector('.vid')) return;
-  pv.innerHTML = '<div class="in"><header class="top" style="padding:10px 8px 6px"><button class="iconbtn" data-act="close" aria-label="Voltar">' + I.back + '</button><span class="small" id="pch" style="font-weight:600;letter-spacing:.04em"></span><span style="width:44px"></span></header>' +
-    '<div class="vid"><div id="yt"></div></div><div id="pinfo"></div></div>';
-}
 function current(){
   const p = S.playing; if (!p) return null;
   const ch = CHANNELS[p.chIdx], d = S.data[ch.id];
   return { p, ch, d };
 }
+function firstReady(){ return CHANNELS.findIndex(c => !c.live && S.data[c.id] && S.data[c.id].status === 'ok'); }
+function renderEmptyHero(){
+  if (!S.player) document.getElementById('ph').innerHTML = I.play + '<span style="font-size:14px">Escolha um canal na guia para começar</span>';
+  const fi = firstReady();
+  document.getElementById('pinfo').innerHTML = '<div class="empty-hero"><span class="lbl">ATLAS · TV DE CONHECIMENTO</span><h2 class="pi-title">O que vamos assistir?</h2><p class="small" style="margin:0;font-size:13px;line-height:1.5">Toque em qualquer programa da guia. Ao entrar num canal, você cai no que está passando agora.</p>' +
+    (fi >= 0 ? '<button class="btn pri" data-act="tune" data-v="' + fi + '">Sintonizar CH ' + CHANNELS[fi].num + ' · ' + esc(CHANNELS[fi].name) + '</button>' : '<span class="small">Carregando canais…</span>') + '</div>';
+}
+function stopNoLive(msg){
+  toast(msg); S.playing = null;
+  if (S.player && S.player.stopVideo) S.player.stopVideo();
+  lsDel('atlas.session'); render();
+}
 async function tune(chIdx, mode, idx, tries, opts){
   const ch = CHANNELS[chIdx], d = S.data[ch.id];
   if (!d || d.status !== 'ok') { toast('Canal ainda sem programação.'); return; }
+  if (S.view === 'ajustes') S.view = 'tv';
   let vid, start = 0;
-  document.getElementById('pv').hidden = false; document.body.style.overflow = 'hidden';
-  playerShell();
   if (ch.live) {
     S.playing = { chIdx, mode: 'live', vid: null, searching: true, tries: tries || 0 };
-    renderPlayerInfo();
+    render(); renderPlayerInfo();
     let v = null;
     try { v = await findLive(d); } catch(e) { toast('Erro da API: ' + e.message.slice(0, 100)); }
     if (!S.playing || S.playing.chIdx !== chIdx) return;
-    if (!v) { toast('Nenhuma transmissão ao vivo disponível agora neste canal.'); closePlayer(); return; }
+    if (!v) { stopNoLive('Nenhuma transmissão ao vivo disponível agora neste canal.'); return; }
     vid = v.id; mode = 'live';
     S.playing = { chIdx, mode, vid, tries: tries || 0 };
   } else {
@@ -536,10 +649,11 @@ async function tune(chIdx, mode, idx, tries, opts){
     else { const s = slotAt(d, Date.now()); vid = s.v.id; start = Math.floor(s.offset); idx = s.idx; mode = 'sched'; }
     S.playing = mode === 'resume' ? { chIdx, mode, vid, title: opts.title, src: opts.src, behind: !!opts.behind, t0: opts.t || 0 } : { chIdx, mode, vid, idx };
   }
-  renderPlayerInfo();
+  render(); renderPlayerInfo();
+  if (window.innerWidth > 900) { const h = document.getElementById('hero'); if (h.getBoundingClientRect().top < -80) window.scrollTo({ top: 0, behavior: 'smooth' }); }
   await loadYT();
   if (!S.player) {
-    document.querySelector('.vid').innerHTML = '<div id="yt"></div>';
+    document.getElementById('vid').innerHTML = '<div id="yt"></div>';
     S.player = new YT.Player('yt', { videoId: vid, playerVars: { autoplay: 1, playsinline: 1, rel: 0, start, modestbranding: 1 },
       events: { onStateChange: onState, onError: onErr, onReady: e => e.target.playVideo() } });
   } else {
@@ -551,7 +665,6 @@ function onState(e){
   const c = current(); if (!c) return;
   if (c.p.mode === 'demand') { const i = (c.p.idx + 1) % c.d.videos.length; tune(c.p.chIdx, 'demand', i); }
   else tune(c.p.chIdx, 'sched');
-  lsDel('atlas.session');
 }
 function onErr(){
   const c = current(); if (!c) return;
@@ -559,7 +672,7 @@ function onErr(){
   toast('Vídeo indisponível fora do YouTube. Pulando…');
   if (c.ch.live) {
     const n = c.d.liveSources.length;
-    if ((c.p.tries || 0) + 1 >= n * 2) { toast('Nenhuma transmissão deste canal toca fora do YouTube agora.'); closePlayer(); return; }
+    if ((c.p.tries || 0) + 1 >= n * 2) { stopNoLive('Nenhuma transmissão deste canal toca fora do YouTube agora.'); return; }
     c.d.liveIdx = (c.d.liveIdx + 1) % n; tune(c.p.chIdx, 'live', 0, (c.p.tries || 0) + 1); return;
   }
   if (c.p.mode === 'resume') { tune(c.p.chIdx, 'sched'); return; }
@@ -567,58 +680,50 @@ function onErr(){
   if (c.p.mode === 'demand') tune(c.p.chIdx, 'demand', c.p.idx % c.d.videos.length); else tune(c.p.chIdx, 'sched');
 }
 function zap(delta){
-  const c = current(); if (!c) return;
-  let i = c.p.chIdx;
+  const c = current(); let i = c ? c.p.chIdx : -1;
   for (let k = 0; k < CHANNELS.length; k++) { i = (i + delta + CHANNELS.length) % CHANNELS.length; const d = S.data[CHANNELS[i].id]; if (d && d.status === 'ok') { tune(i); return; } }
 }
 function renderPlayerInfo(){
   const c = current(); if (!c) return;
   const { p, ch, d } = c; const now = Date.now();
-  document.getElementById('pch').textContent = 'CANAL ' + ch.num + ' · ' + ch.name.toUpperCase();
-  let v, label, upnext = [], startTxt = '', endTxt = '';
-  if (ch.live) { v = p.searching ? { title: 'Procurando transmissão…', src: d.live.src } : d.live; label = '<span><span class="livetag" style="position:static">AO VIVO</span></span>'; }
-  else if (p.mode === 'sched') { const s = slotAt(d, now); v = d.videos[p.idx] || s.v; label = '<span class="cname">Passando agora</span>'; upnext = nextSlots(d, s, 4); if (s.idx === p.idx) { startTxt = hhmm(s.start); endTxt = hhmm(s.end); } }
-  else if (p.mode === 'resume') { v = { title: p.title || 'Continuando de onde você parou', src: p.src || '' }; label = '<span><span class="badge">CONTINUANDO</span></span>'; }
-  else { v = d.videos[p.idx]; label = '<span><span class="badge">SOB DEMANDA</span></span>'; }
-  let behindBox = '';
+  let v, tag, nxt = null, startTxt = '', endTxt = '';
+  if (ch.live) { v = p.searching ? { title: 'Procurando transmissão…', src: d.live.src } : d.live; tag = '<span class="tag live">AO VIVO</span>'; }
+  else if (p.mode === 'sched') { const s = slotAt(d, now); v = d.videos[p.idx] || s.v; tag = '<span class="tag live">NO AR</span>'; nxt = nextSlots(d, s, 1)[0]; if (s.idx === p.idx) { startTxt = hhmm(s.start); endTxt = hhmm(s.end); } }
+  else if (p.mode === 'resume') { v = { title: p.title || 'Continuando de onde você parou', src: p.src || '' }; tag = '<span class="tag alt">CONTINUANDO</span>'; }
+  else { v = d.videos[p.idx]; tag = '<span class="tag alt">SOB DEMANDA</span>'; const i = (p.idx + 1) % d.videos.length; nxt = { v: d.videos[i], demand: true }; }
+  let behind = '';
   if (p.mode === 'resume' && p.behind) {
     const s = slotAt(d, now);
-    behindBox = '<div style="margin:14px 16px 0;padding:14px;border:1px solid var(--ac);border-radius:14px;background:#211d14;display:flex;flex-direction:column;gap:10px">' +
-      '<span style="font-size:14px;font-weight:600">' + (s && s.v.id === p.vid
-        ? 'Você está ' + mins(Math.max(60, s.offset - p.t0)) + ' atrás da programação ao vivo'
-        : 'Este vídeo já saiu da programação ao vivo do canal') + '</span>' +
-      (s && s.v.id !== p.vid ? '<span class="small">Agora está passando: ' + esc(s.v.title) + ' · ' + esc(s.v.src) + '</span>' : '') +
+    behind = '<div class="behind"><b style="font-size:13px">' + (s && s.v.id === p.vid ? 'Você está ' + mins(Math.max(60, s.offset - p.t0)) + ' atrás da programação ao vivo' : 'Este vídeo já saiu da programação ao vivo do canal') + '</b>' +
+      (s && s.v.id !== p.vid ? '<span class="small">Agora está passando: ' + esc(s.v.title) + '</span>' : '') +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="golive">Ir para o ao vivo</button><button class="btn" data-act="keep">Continuar de onde parei</button></div></div>';
   }
-  const restart = ch.live ? (d.liveSources.length > 1 ? '<button class="ctrl" data-act="nextsrc">' + I.live + 'Trocar fonte</button>' : '<span></span>') : p.mode === 'sched'
-    ? '<button class="ctrl" data-act="restart">' + I.restart + 'Do início</button>'
-    : '<button class="ctrl" data-act="golive">' + I.live + 'Ao vivo</button>';
-  document.getElementById('pinfo').innerHTML = behindBox +
-    '<div style="padding:16px 16px 0;display:flex;flex-direction:column;gap:6px">' + label +
-    '<h1 style="font-size:21px;font-weight:600;line-height:1.25">' + esc(v ? v.title : '') + '</h1><span class="small" style="font-size:14px">' + esc(v ? v.src : '') + '</span>' +
-    (ch.live ? '' : '<div class="bar" style="height:4px;margin-top:8px"><i id="pbar" style="width:0%"></i></div><div class="row small"><span id="pcur">' + startTxt + '</span><span id="pend">' + endTxt + '</span></div>') + '</div>' +
-    '<div class="ctrls"><button class="ctrl" data-act="zap" data-v="-1">' + I.up + 'Canal −</button><button class="ctrl" data-act="zap" data-v="1">' + I.down + 'Canal +</button>' + restart +
-    '<button class="ctrl pri" data-act="guide">' + I.grid + 'Guia</button></div>' +
-    (upnext.length ? '<h2 class="pad" style="font-size:16px;margin:6px 0 12px">A seguir neste canal</h2>' + upnext.map(s => '<div class="up"><span class="t">' + hhmm(s.start) + '</span><button class="b" data-act="demand" data-v="' + p.chIdx + '" data-i="' + s.idx + '"><div class="ell" style="font-size:14px;font-weight:500">' + esc(s.v.title) + '</div><div class="small">' + esc(s.v.src) + ' · ' + mins(s.v.dur) + '</div></button></div>').join('') : '') +
-    '<p class="small pad" style="margin-top:14px;line-height:1.5">Para ver na TV: no Android, use "Transmitir tela" (Chromecast/Google TV); no computador, use "Transmitir" do Chrome.</p>';
+  const mid = ch.live ? (d.liveSources.length > 1 ? '<button class="ctrl icon" data-act="nextsrc" aria-label="Trocar fonte" title="Trocar fonte">' + I.swap + '</button>' : '')
+    : p.mode === 'sched' ? '<button class="ctrl icon" data-act="restart" aria-label="Assistir do início" title="Do início">' + I.restart + '</button>'
+    : '<button class="ctrl icon" data-act="golive" aria-label="Voltar ao ao vivo" title="Ao vivo">' + I.live + '</button>';
+  const muted = S.player && S.player.isMuted && S.player.isMuted();
+  document.getElementById('pinfo').innerHTML = behind +
+    '<div class="pi-top">' + tag + '<span class="chno mono">CH ' + ch.num + '</span><span class="spacer"></span>' + starBtn(ch) + '</div>' +
+    '<div class="pi-cat">' + esc(ch.group) + ' · ' + esc(ch.name) + '</div>' +
+    '<h2 class="pi-title">' + esc(v ? v.title : '') + '</h2><span class="small" style="font-size:13px">' + esc(v ? v.src : '') + '</span>' +
+    (ch.live ? '' : '<div class="bar"><i id="pbar" style="width:0%"></i></div><div class="row small mono"><span id="pcur">' + startTxt + '</span><span id="pend">' + endTxt + '</span></div>') +
+    (nxt && nxt.v ? '<div class="pi-next"><span class="lbl">A SEGUIR</span><b class="ell" style="font-size:13.5px">' + esc(nxt.v.title) + '</b><span class="small">' + (nxt.demand ? esc(nxt.v.src) + ' · ' + mins(nxt.v.dur) : 'Às ' + hhmm(nxt.start) + ' – ' + hhmm(nxt.end) + ' · ' + esc(nxt.v.src)) + '</span></div>' : '') +
+    '<div class="ctrls"><button class="ctrl" data-act="mute" id="mutebtn">' + (muted ? I.mute + 'Som' : I.vol + 'Mudo') + '</button><button class="ctrl" data-act="fs">' + I.fs + 'Tela cheia</button></div>' +
+    '<div class="ctrls"><button class="ctrl" data-act="zap" data-v="-1">' + I.left + 'CH −</button>' + mid + '<button class="ctrl" data-act="zap" data-v="1">CH +' + I.right + '</button></div>';
 }
 function tickPlayer(){
-  const c = current(); if (!c || document.getElementById('pv').hidden || !S.player || !S.player.getCurrentTime || c.ch.live) return;
+  const c = current(); if (!c || !S.player || !S.player.getCurrentTime || c.ch.live) return;
   const cur = S.player.getCurrentTime() || 0, dur = S.player.getDuration() || 0, bar = document.getElementById('pbar');
   if (bar && dur) bar.style.width = (cur / dur * 100).toFixed(1) + '%';
-  if (c.p.mode !== 'sched') { const a = document.getElementById('pcur'), b = document.getElementById('pend'); if (a) a.textContent = fmt(cur); if (b) b.textContent = fmt(dur); }
+  const a = document.getElementById('pcur'), b = document.getElementById('pend');
+  if (a && dur) a.textContent = fmt(cur) + ' / ' + fmt(dur);
+  if (b && dur) b.textContent = 'Faltam ' + mins(Math.max(0, dur - cur));
 }
 const fmt = s => { s = Math.floor(s); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(x).padStart(2,'0'); };
-function closePlayer(){
-  if (S.player && S.player.stopVideo) S.player.stopVideo();
-  if (!S.player) { const box = document.querySelector('.vid'); if (box) box.innerHTML = '<div id="yt"></div>'; }
-  document.getElementById('pv').hidden = true; document.body.style.overflow = '';
-  S.playing = null; lsDel('atlas.session'); render();
-}
 
 /* ---------- Sessão: voltar onde parou ---------- */
 function saveSession(){
-  const c = current(); if (!c || document.getElementById('pv').hidden) return;
+  const c = current(); if (!c || !c.p.vid) return;
   const o = { chId: c.ch.id, mode: c.p.mode, savedAt: Date.now() };
   if (!c.ch.live) {
     if (!S.player || !S.player.getCurrentTime) return;
@@ -650,31 +755,43 @@ function tryResume(ch){
 
 /* ---------- Eventos ---------- */
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-act]'); if (!el) return;
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
   const a = el.dataset.act, v = el.dataset.v;
-  if (a === 'view') { if (!document.getElementById('pv').hidden) closePlayer(); S.view = v; render(); window.scrollTo(0, 0); if (v === 'guia') scrollGuideToNow(); }
+  if (a === 'view') { S.view = v; render(); if (v !== 'tv') window.scrollTo(0, 0); }
+  else if (a === 'theme') { setTheme(theme() === 'dark' ? 'light' : 'dark'); render(); if (S.playing) renderPlayerInfo(); }
+  else if (a === 'setTheme') { setTheme(v); render(); }
   else if (a === 'filter') { S.filter = v; render(); }
+  else if (a === 'layout') { S.mode = v; lsSet('atlas.layout', v); render(); }
+  else if (a === 'onlyFav') { S.onlyFav = !S.onlyFav; render(); }
+  else if (a === 'fav') { S.favs.has(v) ? S.favs.delete(v) : S.favs.add(v); lsSet('atlas.favs', JSON.stringify([...S.favs])); render(); if (S.playing) renderPlayerInfo(); }
+  else if (a === 'shift') { S.tShift = +v === 0 ? 0 : S.tShift + (+v); render(); }
   else if (a === 'qType') { S.qType = v; render(); }
   else if (a === 'qDur') { S.qDur = v; render(); }
   else if (a === 'qLive') { S.qLive = !S.qLive; render(); }
   else if (a === 'tune') tune(+v);
   else if (a === 'demand') tune(+v, 'demand', +el.dataset.i);
   else if (a === 'zap') zap(+v);
+  else if (a === 'mute') { if (S.player && S.player.isMuted) { S.player.isMuted() ? S.player.unMute() : S.player.mute(); setTimeout(renderPlayerInfo, 150); } }
+  else if (a === 'fs') { const box = document.getElementById('vid'); const f = box.requestFullscreen || box.webkitRequestFullscreen; if (f) f.call(box); else toast('Use o botão de tela cheia do próprio player.'); }
   else if (a === 'restart') { const c = current(); if (c) { if (c.p.mode === 'resume') S.player.seekTo(0, true); else tune(c.p.chIdx, 'demand', c.p.idx); } }
   else if (a === 'keep') { const c = current(); if (c) { c.p.behind = false; renderPlayerInfo(); } }
   else if (a === 'nextsrc') { const c = current(); if (c) { c.d.liveIdx = (c.d.liveIdx + 1) % c.d.liveSources.length; c.d.live = c.d.liveSources[c.d.liveIdx]; tune(c.p.chIdx); } }
   else if (a === 'golive') { const c = current(); if (c) tune(c.p.chIdx); }
-  else if (a === 'guide') { closePlayer(); S.view = 'guia'; render(); scrollGuideToNow(); }
-  else if (a === 'close') closePlayer();
   else if (a === 'showKey') { const k = document.getElementById('key'); k.type = k.type === 'password' ? 'text' : 'password'; el.textContent = k.type === 'password' ? 'Mostrar' : 'Ocultar'; }
-  else if (a === 'saveKey') { const k = document.getElementById('key').value.trim(); if (!k) { toast('Cole a chave primeiro.'); return; } S.key = k; lsSet('atlas.key', k); toast('Chave salva. Carregando canais…'); S.view = 'agora'; loadAll(); }
+  else if (a === 'saveKey') { const k = document.getElementById('key').value.trim(); if (!k) { toast('Cole a chave primeiro.'); return; } S.key = k; lsSet('atlas.key', k); toast('Chave salva. Carregando canais…'); S.view = 'tv'; loadAll(); }
   else if (a === 'delKey') { S.key = ''; lsDel('atlas.key'); S.data = {}; render(); toast('Chave apagada deste aparelho.'); }
-  else if (a === 'refresh') { Object.keys(localStorage).filter(k => k.startsWith('atlas.v.') || k.startsWith('atlas.live.')).forEach(lsDel); lsDel('atlas.bad'); bad.clear(); S.view = 'agora'; loadAll(); toast('Atualizando programação…'); }
+  else if (a === 'refresh') { Object.keys(localStorage).filter(k => k.startsWith('atlas.v.') || k.startsWith('atlas.live.')).forEach(lsDel); lsDel('atlas.bad'); bad.clear(); S.view = 'tv'; loadAll(); toast('Atualizando programação…'); }
 });
-document.addEventListener('wheel', e => { const c = e.target.closest('.chips'); if (c && c.scrollWidth > c.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { c.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+document.addEventListener('wheel', e => { const c = e.target.closest('.cats,.tools'); if (c && c.scrollWidth > c.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { c.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
 document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; render(); } });
-function scrollGuideToNow(){ requestAnimationFrame(() => { const g = document.getElementById('guide'); if (g) g.scrollLeft = 0; }); }
-setInterval(() => { if (document.getElementById('pv').hidden && (S.view === 'agora' || S.view === 'guia')) render(); else if (S.playing && S.playing.mode === 'sched') renderPlayerInfo(); }, 30000);
+document.addEventListener('keydown', e => {
+  if (/INPUT|TEXTAREA/.test(document.activeElement && document.activeElement.tagName)) return;
+  if (e.key === 'ArrowUp' || e.key === 'PageUp') { zap(-1); e.preventDefault(); }
+  else if (e.key === 'ArrowDown' || e.key === 'PageDown') { zap(1); e.preventDefault(); }
+});
+let lastW = window.innerWidth;
+window.addEventListener('resize', () => { if ((lastW < 600) !== (window.innerWidth < 600)) render(); lastW = window.innerWidth; });
+setInterval(() => { if (S.view === 'tv') render(); if (S.playing && S.playing.mode === 'sched') renderPlayerInfo(); }, 30000);
 setInterval(tickPlayer, 1000);
 render(); loadAll(); loadYT();
 </script>
